@@ -4,6 +4,25 @@ export default {
     title: "Holoptic | Technologie-Engineering & Beratung",
     description:
       "Holoptic ist ein unabhängiges europäisches Beratungsunternehmen für Technologie-Engineering mit Schwerpunkt auf Cloud-Infrastruktur, Softwareentwicklung, Unternehmensdatenbanken, DevOps und privaten KI-Systemen.",
+    // Per-page title and description for search results (Home uses the two above).
+    pages: {
+      expertise: {
+        title:
+          "Kompetenzen: Cloud, Datenbanken, Software, private KI | Holoptic",
+        description:
+          "AWS-Architektur, Terraform und Kubernetes, PostgreSQL und Cassandra, Java, Kotlin und React sowie private On-Premises-KI mit RAG und MCP.",
+      },
+      about: {
+        title: "Über Holoptic | Unabhängiges Tech-Engineering in Budapest",
+        description:
+          "Holoptic ist ein unabhängiges Technologie-Engineering-Unternehmen in Budapest mit über 25 Jahren Praxis in Software, Automobilbranche und Finanzwesen.",
+      },
+      contact: {
+        title: "Kontakt – Sprechen wir über Ihr Projekt | Holoptic",
+        description:
+          "Erzählen Sie uns, welches System entworfen, modernisiert oder zuverlässig betrieben werden soll. Sitz in Budapest, international und remote tätig.",
+      },
+    },
   },
   nav: {
     home: "Start",

@@ -81,11 +81,14 @@ function setMeta(selector, attr, value) {
 // The <head> facts for one page: title, description, canonical URL and the
 // hreflang alternates. Shared by the browser and the build-time pre-render.
 export function pageHead(lang, basePath) {
-  const dict = DICTS[lang];
+  const { meta } = DICTS[lang];
+  // "/expertise" -> meta.pages.expertise; Home and unknown paths use the
+  // site-wide title and description.
+  const page = meta.pages[basePath.slice(1)] ?? meta;
   return {
     lang,
-    title: dict.meta.title,
-    description: dict.meta.description,
+    title: page.title,
+    description: page.description,
     canonical: SITE + localize(lang, basePath),
     alternates: [
       ...LANGUAGES.map((l) => [l.code, SITE + localize(l.code, basePath)]),

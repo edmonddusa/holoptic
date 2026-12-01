@@ -4,6 +4,24 @@ export default {
     title: "Holoptic | Teknikkonsult inom ingenjörsarbete",
     description:
       "Holoptic är en oberoende europeisk teknikkonsult med inriktning på molninfrastruktur, mjukvaruutveckling, företagsdatabaser, DevOps och privata AI-system.",
+    // Per-page title and description for search results (Home uses the two above).
+    pages: {
+      expertise: {
+        title: "Kompetens: moln, databaser, mjukvara och privat AI | Holoptic",
+        description:
+          "AWS-arkitektur, Terraform och Kubernetes, PostgreSQL och Cassandra, Java, Kotlin och React samt privat AI på egna servrar med RAG och MCP.",
+      },
+      about: {
+        title: "Om Holoptic | Oberoende teknikkonsult i Budapest",
+        description:
+          "Holoptic är en oberoende teknikkonsult i Budapest med över 25 års praktisk erfarenhet från mjukvaru-, fordons- och finansbranschen.",
+      },
+      contact: {
+        title: "Kontakt – Berätta om ditt projekt | Holoptic",
+        description:
+          "Berätta om systemet som behöver utformas, moderniseras eller hållas igång. Baserade i Budapest, med internationella uppdrag och distansuppdrag.",
+      },
+    },
   },
   nav: {
     home: "Hem",

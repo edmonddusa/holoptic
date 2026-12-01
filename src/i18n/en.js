@@ -5,6 +5,24 @@ export default {
     title: "Holoptic | Technology Engineering & Consulting",
     description:
       "Holoptic is an independent European technology engineering consultancy specializing in cloud infrastructure, software engineering, enterprise databases, DevOps, and private AI systems.",
+    // Per-page title and description for search results (Home uses the two above).
+    pages: {
+      expertise: {
+        title: "Cloud, Database, Software & Private AI Expertise | Holoptic",
+        description:
+          "Cloud and AWS architecture, Terraform and Kubernetes, PostgreSQL and Cassandra, Java, Kotlin and React, and private on-premises AI with RAG and MCP.",
+      },
+      about: {
+        title: "About Holoptic | Independent Tech Engineering in Budapest",
+        description:
+          "Holoptic is an independent technology engineering consultancy in Budapest, with 25+ years of hands-on experience across software, automotive and finance.",
+      },
+      contact: {
+        title: "Contact – Discuss Your Engineering Project | Holoptic",
+        description:
+          "Tell us about the system you need designed, modernized or kept running. Based in Budapest, working with clients internationally and remotely.",
+      },
+    },
   },
   nav: {
     home: "Home",

@@ -4,6 +4,25 @@ export default {
     title: "Holoptic | Technológiai mérnöki szolgáltatások és tanácsadás",
     description:
       "A Holoptic független európai technológiai mérnöki tanácsadó cég: felhőinfrastruktúra, szoftverfejlesztés, vállalati adatbázisok, DevOps és privát MI-rendszerek.",
+    // Per-page title and description for search results (Home uses the two above).
+    pages: {
+      expertise: {
+        title:
+          "Szakterületek: felhő, adatbázis, szoftver, privát MI | Holoptic",
+        description:
+          "AWS-architektúra, Terraform és Kubernetes, PostgreSQL és Cassandra, Java, Kotlin és React, valamint helyben futó privát MI RAG-gel és MCP-vel.",
+      },
+      about: {
+        title: "A Holopticról | Független technológiai mérnöki cég, Budapest",
+        description:
+          "A Holoptic független budapesti technológiai mérnöki tanácsadó cég, több mint 25 év gyakorlati tapasztalattal a szoftver-, autóipari és pénzügyi szektorban.",
+      },
+      contact: {
+        title: "Kapcsolat – Beszéljünk a projektjéről | Holoptic",
+        description:
+          "Meséljen arról a rendszerről, amelyet tervezni, korszerűsíteni vagy megbízhatóan üzemeltetni kell. Budapesti székhely, nemzetközi és távoli megbízások.",
+      },
+    },
   },
   nav: {
     home: "Kezdőlap",

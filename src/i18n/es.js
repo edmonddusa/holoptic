@@ -4,6 +4,25 @@ export default {
     title: "Holoptic | Ingeniería tecnológica y consultoría",
     description:
       "Holoptic es una consultora europea independiente de ingeniería tecnológica especializada en infraestructura cloud, ingeniería de software, bases de datos empresariales, DevOps y sistemas de IA privada.",
+    // Per-page title and description for search results (Home uses the two above).
+    pages: {
+      expertise: {
+        title: "Experiencia: cloud, datos, software e IA privada | Holoptic",
+        description:
+          "Arquitectura AWS, Terraform y Kubernetes, PostgreSQL y Cassandra, Java, Kotlin y React, e IA privada on-premise con RAG y MCP.",
+      },
+      about: {
+        title:
+          "Sobre Holoptic | Ingeniería tecnológica independiente en Budapest",
+        description:
+          "Consultora independiente de ingeniería tecnológica con sede en Budapest y más de 25 años de experiencia práctica en software, automoción y finanzas.",
+      },
+      contact: {
+        title: "Contacto – Hablemos de tu proyecto | Holoptic",
+        description:
+          "Cuéntanos qué sistema necesitas diseñar, modernizar o mantener en marcha. Con sede en Budapest, trabajamos a nivel internacional y en remoto.",
+      },
+    },
   },
   nav: {
     home: "Inicio",
