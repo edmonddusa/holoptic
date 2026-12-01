@@ -199,16 +199,11 @@ Link previews are cached by the platforms that show them. After deploying a new 
 
 ## SEO and analytics
 
-The static `<head>` in `index.html` is written by hand:
+Everything about search engines and link previews is documented in [docs/SEO.md](docs/SEO.md): what was done, how it works, the Google and Bing accounts, what to do when you change the site, and a maintenance schedule.
 
-- title, description, keywords, canonical URL (English defaults)
-- Open Graph and Twitter Card tags
-- JSON-LD `Organization` data (name, logo, Budapest address)
-- the Umami analytics script (`cloud.umami.is`, website ID set in `data-website-id`)
+In short, `index.html` holds default `<head>` tags that the build fills in per page and language (title, description, canonical, `hreflang`, Open Graph, JSON-LD), and the browser keeps them in step as visitors navigate. The Umami analytics script (`cloud.umami.is`, website ID in `data-website-id`) is loaded from `index.html` on every page.
 
-When the app runs, `LangLayout` (`src/i18n/I18n.jsx`) replaces `<html lang>`, the title, the description and the canonical URL with the current language's values, and adds `hreflang` alternates. Titles and descriptions come from the `meta` section of each dictionary, so they differ by language, not by page. Open Graph tags are not changed, because link-preview crawlers don't run JavaScript.
-
-If you change the company details, update the meta tags, the JSON-LD and the `meta` text in the dictionaries together.
+If you change the company details, update `src/i18n/structuredData.js` here and in the Private AI site's repository.
 
 ## Deployment
 
