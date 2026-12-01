@@ -22,7 +22,9 @@ export default function Footer() {
         </div>
       </div>
       <div className="container footer-bottom">
-        <span>
+        {/* The year is baked in at build time; after New Year it may differ
+            from the visitor's until the next deploy, which is fine. */}
+        <span suppressHydrationWarning>
           © {new Date().getFullYear()} Holoptic. {d.footer.rights}
         </span>
         <span>{d.footer.motto}</span>
