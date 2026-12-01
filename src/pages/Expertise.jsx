@@ -45,6 +45,9 @@ export default function Expertise() {
   const location = useLocation();
   const arrivedAt = location.hash.slice(1);
   const active = useActiveSection(ids);
+  // The full-colour logos load on the first hover over any tag row.
+  const [logoColors, setLogoColors] = useState(false);
+  const wantColors = () => setLogoColors(true);
   const { d, lp } = useI18n();
   const t = d.expertise;
   const groups = t.groups.map((group, i) => ({ ...group, id: ids[i] }));
@@ -93,10 +96,17 @@ export default function Expertise() {
                 <div>
                   <h2>{group.title}</h2>
                   <p>{group.desc}</p>
-                  <ul className="tech-tags" aria-label={t.techLabel}>
+                  <ul
+                    className="tech-tags"
+                    aria-label={t.techLabel}
+                    onPointerEnter={wantColors}
+                  >
                     {group.stack.map((tech, j) => (
                       <li key={tech}>
-                        <TechIcon name={en.expertise.groups[i].stack[j]} />
+                        <TechIcon
+                          name={en.expertise.groups[i].stack[j]}
+                          withColor={logoColors}
+                        />
                         {tech}
                       </li>
                     ))}

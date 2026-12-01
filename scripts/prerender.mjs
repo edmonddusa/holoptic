@@ -39,7 +39,28 @@ function replaceOnce(html, pattern, replacement, what) {
   return html.replace(pattern, replacement);
 }
 
-function page(url, head, jsonLd) {
+// Each page's hero photo, as in src/index.css. Preloading it lets the
+// download start while the HTML is read, instead of after the CSS. The media
+// queries and 1x/2x choice match the CSS, so it is the file the page uses.
+const HEROES = {
+  "/": "budapest-chain-bridge-night",
+  "/expertise": "budapest-parliament-blue-hour",
+  "/about": "esztergom-basilica",
+  "/contact": "budapest-ferenciek-dusk",
+};
+
+function heroPreload(path) {
+  const name = HEROES[path];
+  if (!name) return "";
+  const small = `/images/${name}-1600.webp`;
+  const large = `/images/${name}-3200.webp`;
+  return [
+    `    <link rel="preload" as="image" href="${small}" media="(max-width: 850px)" fetchpriority="high" />`,
+    `    <link rel="preload" as="image" href="${small}" imagesrcset="${small} 1x, ${large} 2x" media="(min-width: 851px)" fetchpriority="high" />`,
+  ].join("\n");
+}
+
+function page(url, head, jsonLd, path) {
   let html = template;
   html = replaceOnce(
     html,
@@ -110,7 +131,12 @@ function page(url, head, jsonLd) {
         `    <link rel="alternate" hreflang="${code}" href="${href}" data-hreflang="" />`,
     )
     .join("\n");
-  html = replaceOnce(html, /<\/head>/, `${alternates}\n  </head>`, "</head>");
+  html = replaceOnce(
+    html,
+    /<\/head>/,
+    `${heroPreload(path)}\n${alternates}\n  </head>`,
+    "</head>",
+  );
   html = replaceOnce(
     html,
     /<div id="root"><\/div>/,
@@ -138,7 +164,10 @@ for (const { code } of LANGUAGES) {
     );
     await mkdir(dirname(file), { recursive: true });
     const head = pageHead(code, path);
-    await writeFile(file, page(url, head, structuredData(code, path, head)));
+    await writeFile(
+      file,
+      page(url, head, structuredData(code, path, head), path),
+    );
     sitemap.push(head);
     count++;
   }

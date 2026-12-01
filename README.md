@@ -129,6 +129,14 @@ The same script writes `dist/sitemap.xml` (every page with its `hreflang` altern
 
 `dist/404.html` is the plain app shell, so a URL that really doesn't exist still loads the site, with a 404 status.
 
+## Performance
+
+Measured on mobile with slow 4G and a 4× slower CPU, every page reaches its largest paint (the hero photo) in under 2.5 seconds. What keeps it there:
+
+- **Hero photos:** up to 850px wide every hero uses its `-1600` photo, even on high-density phones (end of `src/index.css`). Each pre-rendered page preloads its hero with the same choice (`HEROES` in `scripts/prerender.mjs`), and `HeroWater` picks the same file, so it downloads once. Keep the three in step when you change a hero. Keep `-1600` files around 100–180 KB (WebP quality 70–80 is plenty under the dark overlays).
+- **Fonts** are linked from `index.html` with `preconnect`, not `@import`-ed from the CSS.
+- **SVGs are never inlined** (`assetsInlineLimit` in `vite.config.js`), so the tech icons don't end up in every page's JavaScript. Their full-colour versions only load after the first hover over a tag row.
+
 ## Styling
 
 All styles live in `src/index.css`. The first part of the file is minified into a few long lines: the base theme, layout, and the breakpoints at `850px` and `580px`. The page-specific rules below that are written out in normal formatting.

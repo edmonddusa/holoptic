@@ -6,5 +6,8 @@ export default defineConfig({
   base: '/',
   build: {
     outDir: 'dist',
+    // Keep SVGs (the Expertise tech icons) as separate files instead of
+    // data URLs, which would put them in the JS bundle of every page.
+    assetsInlineLimit: (file) => (file.endsWith('.svg') ? false : undefined),
   },
 });

@@ -2,7 +2,9 @@
 // Brand logos come from Devicon (MIT, see src/assets/tech/DEVICON-LICENSE);
 // the concept icons (SQL, APIs, private AI, MCP, RAG) are drawn for this site.
 // The single-colour logo is used as a mask so it takes the tag's gold, and
-// the full-colour logo, where there is one, fades in on hover.
+// the full-colour logo, where there is one, fades in on hover. The colour
+// files are only requested once `withColor` is set (after the first hover),
+// so they don't compete with the page's first load.
 
 const files = import.meta.glob("../assets/tech/*.svg", {
   eager: true,
@@ -40,18 +42,18 @@ const ICONS = {
   RAG: "rag",
 };
 
-export default function TechIcon({ name }) {
+export default function TechIcon({ name, withColor = false }) {
   const key = ICONS[name];
   const mono = key && url(key);
   if (!mono) return null;
-  const color = url(`${key}-color`);
+  const color = withColor && url(`${key}-color`);
   return (
     <span
       className={`tech-icon${color ? " has-color" : ""}`}
       style={{ "--icon": `url("${mono}")` }}
       aria-hidden="true"
     >
-      {color && <img src={color} alt="" loading="lazy" decoding="async" />}
+      {color && <img src={color} alt="" decoding="async" />}
     </span>
   );
 }

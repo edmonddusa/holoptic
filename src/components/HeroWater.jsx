@@ -22,8 +22,14 @@ export const SCENES = {
     size: [1600, 1067],
     // Everything below the embankment; the left pier's footing reaches lower.
     water: [
-      [0, 499], [208, 499], [240, 555], [480, 555], [512, 499],
-      [1600, 499], [1600, 1067], [0, 1067],
+      [0, 499],
+      [208, 499],
+      [240, 555],
+      [480, 555],
+      [512, 499],
+      [1600, 499],
+      [1600, 1067],
+      [0, 1067],
     ],
     horizon: 0.468,
     near: 1.0,
@@ -31,7 +37,11 @@ export const SCENES = {
     far: 0.06,
     scale: 1.0,
     amp: 1.0,
-    position: { desktop: [0.5, 0.3], mobile: [0.3, 0.5], mobileQuery: "(max-width: 850px)" },
+    position: {
+      desktop: [0.5, 0.3],
+      mobile: [0.3, 0.5],
+      mobileQuery: "(max-width: 850px)",
+    },
   },
   parliament: {
     sources: [
@@ -42,15 +52,47 @@ export const SCENES = {
     // The river between the Pest embankment and the Buda rooftops, stopping
     // short of the tree and the church tower that stand in front of it.
     water: [
-      [0, 1540], [800, 1575], [1600, 1615], [2200, 1650], [2480, 1690],
-      [2650, 1690], [2940, 1680],
-      [2940, 1975], [2900, 1965], [2830, 1980], [2730, 1995], [2400, 2010],
-      [2390, 1920], [2360, 1870], [2300, 1860], [2160, 1835], [1900, 1825],
-      [1770, 1815], [1770, 1640], [1655, 1640], [1655, 1795], [1600, 1785],
-      [1480, 1780], [1440, 1750], [1400, 1795], [1340, 1835], [1300, 1860],
-      [1250, 1840], [1200, 1820], [1100, 1780], [990, 1745], [900, 1750],
-      [780, 1755], [760, 1690], [560, 1690], [520, 1725], [450, 1725],
-      [320, 1740], [200, 1765], [40, 1795], [0, 1790],
+      [0, 1540],
+      [800, 1575],
+      [1600, 1615],
+      [2200, 1650],
+      [2480, 1690],
+      [2650, 1690],
+      [2940, 1680],
+      [2940, 1975],
+      [2900, 1965],
+      [2830, 1980],
+      [2730, 1995],
+      [2400, 2010],
+      [2390, 1920],
+      [2360, 1870],
+      [2300, 1860],
+      [2160, 1835],
+      [1900, 1825],
+      [1770, 1815],
+      [1770, 1640],
+      [1655, 1640],
+      [1655, 1795],
+      [1600, 1785],
+      [1480, 1780],
+      [1440, 1750],
+      [1400, 1795],
+      [1340, 1835],
+      [1300, 1860],
+      [1250, 1840],
+      [1200, 1820],
+      [1100, 1780],
+      [990, 1745],
+      [900, 1750],
+      [780, 1755],
+      [760, 1690],
+      [560, 1690],
+      [520, 1725],
+      [450, 1725],
+      [320, 1740],
+      [200, 1765],
+      [40, 1795],
+      [0, 1790],
     ],
     horizon: 0.642,
     near: 1.08,
@@ -58,7 +100,11 @@ export const SCENES = {
     far: 0.5,
     scale: 3.0,
     amp: 0.13,
-    position: { desktop: [0.5, 0.58], mobile: [0.6, 0.5], mobileQuery: "(max-width: 700px)" },
+    position: {
+      desktop: [0.5, 0.58],
+      mobile: [0.6, 0.5],
+      mobileQuery: "(max-width: 700px)",
+    },
   },
 };
 
@@ -179,7 +225,9 @@ function waterMask(scene) {
   ctx.filter = "blur(1.5px)";
   ctx.fillStyle = "#fff";
   ctx.beginPath();
-  scene.water.forEach(([x, y], i) => ctx[i ? "lineTo" : "moveTo"]((x / sw) * w, (y / sh) * h));
+  scene.water.forEach(([x, y], i) =>
+    ctx[i ? "lineTo" : "moveTo"]((x / sw) * w, (y / sh) * h),
+  );
   ctx.closePath();
   ctx.fill();
   return canvas;
@@ -212,7 +260,11 @@ export default function HeroWater({ className, scene = SCENES.chainBridge }) {
 
     const buffer = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    gl.bufferData(
+      gl.ARRAY_BUFFER,
+      new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]),
+      gl.STATIC_DRAW,
+    );
     const aPos = gl.getAttribLocation(program, "aPos");
     gl.enableVertexAttribArray(aPos);
     gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
@@ -222,7 +274,11 @@ export default function HeroWater({ className, scene = SCENES.chainBridge }) {
     const uTime = gl.getUniformLocation(program, "uTime");
     gl.uniform1i(gl.getUniformLocation(program, "uImage"), 0);
     gl.uniform1i(gl.getUniformLocation(program, "uWater"), 1);
-    gl.uniform2f(gl.getUniformLocation(program, "uDepth"), scene.horizon, scene.near);
+    gl.uniform2f(
+      gl.getUniformLocation(program, "uDepth"),
+      scene.horizon,
+      scene.near,
+    );
     gl.uniform1f(gl.getUniformLocation(program, "uEdge"), scene.edge);
     gl.uniform1f(gl.getUniformLocation(program, "uAmp"), scene.amp);
     gl.uniform1f(gl.getUniformLocation(program, "uFar"), scene.far);
@@ -251,7 +307,9 @@ export default function HeroWater({ className, scene = SCENES.chainBridge }) {
       const sw = iw * s;
       const sh = ih * s;
       const { desktop, mobile, mobileQuery } = scene.position;
-      const [px, py] = window.matchMedia(mobileQuery).matches ? mobile : desktop;
+      const [px, py] = window.matchMedia(mobileQuery).matches
+        ? mobile
+        : desktop;
       gl.uniform2f(uScale, w / sw, h / sh);
       gl.uniform2f(uOffset, ((sw - w) * px) / sw, ((sh - h) * py) / sh);
     }
@@ -269,7 +327,8 @@ export default function HeroWater({ className, scene = SCENES.chainBridge }) {
     }
 
     function resume() {
-      if (!frame && visible && !document.hidden && image) frame = requestAnimationFrame(loop);
+      if (!frame && visible && !document.hidden && image)
+        frame = requestAnimationFrame(loop);
     }
 
     const resizeObserver = new ResizeObserver(() => {
@@ -285,11 +344,16 @@ export default function HeroWater({ className, scene = SCENES.chainBridge }) {
     intersectionObserver.observe(canvas);
     document.addEventListener("visibilitychange", resume);
 
-    const wanted = canvas.clientWidth * Math.min(window.devicePixelRatio || 1, 2);
+    // Same file the CSS background (and the page's preload) uses, so the
+    // browser reuses the download: 1600px up to 850px wide, else 1600 at 1x
+    // and 3200 on high-density screens.
     const maxTexture = gl.getParameter(gl.MAX_TEXTURE_SIZE);
+    const [small, large] = scene.sources;
+    const narrow = window.matchMedia("(max-width: 850px)").matches;
     const source =
-      scene.sources.find((s) => s.width >= wanted && s.width <= maxTexture) ||
-      scene.sources.filter((s) => s.width <= maxTexture).pop();
+      !narrow && (window.devicePixelRatio || 1) > 1 && large.width <= maxTexture
+        ? large
+        : small;
 
     const img = new Image();
     img.decoding = "async";
