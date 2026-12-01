@@ -33,7 +33,7 @@ function withFallback(base, over) {
   return over;
 }
 
-const DICTS = Object.fromEntries(
+export const DICTS = Object.fromEntries(
   Object.entries({ en, hu, sv, de, fr, it, es }).map(([code, dict]) => [
     code,
     withFallback(en, dict),

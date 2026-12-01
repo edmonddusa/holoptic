@@ -16,9 +16,8 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = join(root, "dist");
 const ssrDir = join(root, "dist-ssr");
 
-const { render, pageHead, PAGES, LANGUAGES, localize, SITE } = await import(
-  pathToFileURL(join(ssrDir, "entry-server.js")).href
-);
+const { render, pageHead, structuredData, PAGES, LANGUAGES, localize, SITE } =
+  await import(pathToFileURL(join(ssrDir, "entry-server.js")).href);
 
 const template = await readFile(join(dist, "index.html"), "utf8");
 
@@ -40,7 +39,7 @@ function replaceOnce(html, pattern, replacement, what) {
   return html.replace(pattern, replacement);
 }
 
-function page(url, head) {
+function page(url, head, jsonLd) {
   let html = template;
   html = replaceOnce(
     html,
@@ -96,6 +95,14 @@ function page(url, head) {
     `$1\n${localeAlternates}`,
     "og:locale",
   );
+  // "</" is escaped so no text in the data can close the <script> early.
+  const ld = JSON.stringify(jsonLd, null, 2).replace(/<\//g, "<\\/");
+  html = replaceOnce(
+    html,
+    /<script type="application\/ld\+json">[\s\S]*?<\/script>/,
+    `<script type="application/ld+json">\n${ld}\n    </script>`,
+    "JSON-LD script",
+  );
   // data-hreflang lets the browser replace these when the language changes.
   const alternates = head.alternates
     .map(
@@ -131,7 +138,7 @@ for (const { code } of LANGUAGES) {
     );
     await mkdir(dirname(file), { recursive: true });
     const head = pageHead(code, path);
-    await writeFile(file, page(url, head));
+    await writeFile(file, page(url, head, structuredData(code, path, head)));
     sitemap.push(head);
     count++;
   }

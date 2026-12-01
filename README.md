@@ -123,6 +123,8 @@ GitHub Pages only serves real files, so after the Vite build `npm run build` ren
 
 In the browser, React then renders the app over the pre-rendered markup and takes over as a normal single-page app. Code that runs while rendering (not in effects) must not touch `window`, `document` or storage without checking `typeof window !== "undefined"` first, or the build fails.
 
+Each page also gets schema.org structured data (JSON-LD) from `src/i18n/structuredData.js`: the Organization and WebSite, the page itself (`AboutPage`, `ContactPage` or `WebPage`) in its language, a Home › Page breadcrumb, and on Expertise the four service areas. The founder (with their LinkedIn and GitHub profiles) is `FOUNDER` there; add any company profiles, such as a LinkedIn company page, to `SAME_AS`. After a deploy, check a page with Google's [Rich Results Test](https://search.google.com/test/rich-results).
+
 The same script writes `dist/sitemap.xml` (every page with its `hreflang` alternates, from the same data as the pages' own tags) and `dist/robots.txt`, which points crawlers to the sitemap. Both are regenerated on every build, so a new page or language appears in them automatically.
 
 `dist/404.html` is the plain app shell, so a URL that really doesn't exist still loads the site, with a 404 status.
@@ -151,7 +153,8 @@ Each hero photo comes in two widths, `-1600` and `-3200`, picked with `image-set
 
 | File                                          | Used by                                                                                              |
 | --------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| `images/holoptic-algiz.svg`                   | Favicon, JSON-LD logo, and the shape `EmblemParticles.jsx` samples (the header logo is `Emblem.jsx`) |
+| `images/holoptic-algiz.svg`                   | Favicon, and the shape `EmblemParticles.jsx` samples (the header logo is `Emblem.jsx`)               |
+| `images/holoptic-logo-512.png` (512×512)      | Organization logo in the structured data (search engines want a square raster logo)                  |
 | `images/holoptic-social.png` (1200×630)       | `og:image` / `twitter:image` link previews                                                           |
 | `images/holoptic-horizontal.svg`              | Not served on any page; the source for `holoptic-social.png` (see below)                             |
 | `images/budapest-chain-bridge-night-*.webp`   | Home hero                                                                                            |
@@ -167,6 +170,14 @@ Each hero photo comes in two widths, `-1600` and `-3200`, picked with `image-set
 rsvg-convert -w 1020 public/images/holoptic-horizontal.svg -o /tmp/logo.png
 magick -size 1200x630 xc:'#071A2B' /tmp/logo.png -gravity center -composite \
   -strip PNG24:public/images/holoptic-social.png
+```
+
+The square logo is the emblem on white with a small margin:
+
+```bash
+rsvg-convert -w 448 -h 448 public/images/holoptic-algiz.svg -o /tmp/emblem.png
+magick /tmp/emblem.png -background white -gravity center -extent 512x512 \
+  -strip public/images/holoptic-logo-512.png
 ```
 
 Link previews are cached by the platforms that show them. After deploying a new image, refresh the cache with the [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/) or a similar tool.
