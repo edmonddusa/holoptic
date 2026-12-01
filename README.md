@@ -35,7 +35,7 @@ The dev server runs at <http://localhost:5173> and reloads as you edit.
 | Command           | What it does                                                                                                                    |
 | ----------------- | ------------------------------------------------------------------------------------------------------------------------------- |
 | `npm run dev`     | Starts the Vite dev server.                                                                                                     |
-| `npm run build`   | Builds the production site into `dist/`, then copies `index.html` to `dist/404.html` (see [Routing](#routing-on-github-pages)). |
+| `npm run build`   | Builds the production site into `dist/`, then pre-renders every page in every language to static HTML (see [Routing](#routing-on-github-pages)). |
 | `npm run preview` | Serves the built `dist/` folder locally, so you can check it before deploying.                                                  |
 
 ### Formatting
@@ -57,7 +57,8 @@ npx prettier --write src index.html
 │   └── images/              # Logos, background photos, social preview image
 ├── src/
 │   ├── main.jsx             # Entry point: mounts <App/> and imports index.css
-│   ├── App.jsx              # Route table (one tree, optional language prefix)
+│   ├── App.jsx              # Route table (one tree, optional language prefix) and PAGES list
+│   ├── entry-server.jsx     # Build-time entry that renders one URL to HTML
 │   ├── index.css            # All site styles
 │   ├── i18n/
 │   │   ├── languages.js     # Supported languages, URL helpers, language detection
@@ -71,12 +72,15 @@ npx prettier --write src index.html
 │   │   ├── Emblem.jsx       # Animated inline logo (draw-on, bezel, pulses, shine, scroll)
 │   │   ├── EmblemParticles.jsx  # Logo as gold particles (Home, Private AI box)
 │   │   ├── WaveField.jsx    # Interactive WebGL dot wave (Home, About)
+│   │   ├── HeroWater.jsx    # WebGL flowing river over the hero photo (Home, Expertise)
+│   │   ├── TechIcon.jsx     # Logos on the Expertise technology tags (src/assets/tech)
 │   │   └── EnterpriseExperience.jsx  # Section used on Home
 │   └── pages/
 │       ├── Home.jsx
 │       ├── Expertise.jsx
 │       ├── About.jsx
 │       └── Contact.jsx
+├── scripts/prerender.mjs    # Writes each page × language as static HTML after the build
 └── .github/workflows/deploy.yml  # Builds and deploys on every push to main
 ```
 
@@ -95,7 +99,7 @@ Routes are defined in `src/App.jsx`. Every path also exists with a language pref
 To add a page:
 
 1. Create the component in `src/pages/`.
-2. Add a `<Route>` for it inside the `/:lang?` route in `src/App.jsx`.
+2. Add a `<Route>` for it inside the `/:lang?` route in `src/App.jsx`, and its path to `PAGES` there so the build pre-renders it.
 3. Add its text to every dictionary in `src/i18n/` (at least `en.js`; other languages fall back to English).
 4. Add a `[path, key]` entry to the `links` array in `src/components/Header.jsx`, and a `<Link to={lp(path)}>` in `Footer.jsx` if it belongs there too. Always build internal links with `lp()` from `useI18n()` so they stay in the current language.
 
@@ -108,16 +112,18 @@ The site is available in English, Hungarian, Swedish, German, French, Italian an
 - **URLs:** English is at the root (`/about`); other languages use a prefix (`/hu/about`, `/de/about`, …). `/en/...` redirects to the unprefixed URL.
 - **Detection:** on the first English URL of a visit, the visitor is sent to their saved choice (`localStorage` key `holoptic-lang`) or, failing that, the first supported language in their browser settings. Choosing a language in the switcher saves it. Prefixed URLs are never redirected.
 - **Text:** each language has a dictionary in `src/i18n/`. `en.js` is the master copy; anything a translation leaves out falls back to English, item by item. Components read text with `const { d } = useI18n()`.
-- **SEO:** `LangLayout` sets `<html lang>`, the page title and description, the canonical URL and `hreflang` alternates for every page. Link previews (Open Graph) come from the static `index.html` and stay in English.
+- **SEO:** `pageHead()` in `I18n.jsx` gives each page its `<html lang>`, title, description, canonical URL and `hreflang` alternates. The pre-render writes them into each page's HTML, and `LangLayout` keeps them in step as visitors navigate. Link previews (Open Graph) otherwise come from `index.html` and stay in English, apart from `og:url`.
 - **Not translated on purpose:** the HOLOPTIC / TECHNOLOGY ENGINEERING lock-up, "Private AI", company and technology names, and the enquiry email subject.
 
 To add a language, add it to `LANGUAGES` in `src/i18n/languages.js`, create its dictionary, and import it in `src/i18n/I18n.jsx`.
 
 ### Routing on GitHub Pages
 
-GitHub Pages only serves real files. If someone opens or reloads a path like `/about` or `/hu/about` directly, Pages finds no file there and serves `404.html` instead. The build script copies `index.html` to `dist/404.html`, so that response is the app itself, and React Router then shows the right page.
+GitHub Pages only serves real files, so after the Vite build `npm run build` renders every route in every language to its own HTML file (`scripts/prerender.mjs`, using `src/entry-server.jsx`). `/about` becomes `dist/about.html` and `/hu/about` becomes `dist/hu/about.html`. Pages serves those at the extensionless URLs with a 200 status, and crawlers get the full page text and that page's own `<head>`. Files are named `about.html` rather than `about/index.html` because Pages answers a folder with a redirect to `/about/`, which would not match the canonical URLs.
 
-Visitors see the correct page, but the HTTP status is still 404. That's a limitation of GitHub Pages.
+In the browser, React then renders the app over the pre-rendered markup and takes over as a normal single-page app. Code that runs while rendering (not in effects) must not touch `window`, `document` or storage without checking `typeof window !== "undefined"` first, or the build fails.
+
+`dist/404.html` is the plain app shell, so a URL that really doesn't exist still loads the site, with a 404 status.
 
 ## Styling
 

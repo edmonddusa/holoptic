@@ -78,30 +78,45 @@ function setMeta(selector, attr, value) {
   if (el) el.setAttribute(attr, value);
 }
 
-// Title, description, <html lang>, canonical URL and hreflang alternates.
-function useDocumentLanguage(lang, dict, basePath) {
+// The <head> facts for one page: title, description, canonical URL and the
+// hreflang alternates. Shared by the browser and the build-time pre-render.
+export function pageHead(lang, basePath) {
+  const dict = DICTS[lang];
+  return {
+    lang,
+    title: dict.meta.title,
+    description: dict.meta.description,
+    canonical: SITE + localize(lang, basePath),
+    alternates: [
+      ...LANGUAGES.map((l) => [l.code, SITE + localize(l.code, basePath)]),
+      ["x-default", SITE + basePath],
+    ],
+  };
+}
+
+// Keeps <head> in step when the language or page changes in the browser.
+// The pre-rendered HTML already carries the same tags for the first page.
+function useDocumentLanguage(lang, basePath) {
   useEffect(() => {
+    const head = pageHead(lang, basePath);
     document.documentElement.lang = lang;
-    document.title = dict.meta.title;
-    setMeta('meta[name="description"]', "content", dict.meta.description);
-    setMeta('link[rel="canonical"]', "href", SITE + localize(lang, basePath));
+    document.title = head.title;
+    setMeta('meta[name="description"]', "content", head.description);
+    setMeta('link[rel="canonical"]', "href", head.canonical);
+    setMeta('meta[property="og:url"]', "content", head.canonical);
 
     document
       .querySelectorAll("link[data-hreflang]")
       .forEach((el) => el.remove());
-    const alternates = [
-      ...LANGUAGES.map((l) => [l.code, localize(l.code, basePath)]),
-      ["x-default", basePath],
-    ];
-    for (const [code, path] of alternates) {
+    for (const [code, href] of head.alternates) {
       const link = document.createElement("link");
       link.rel = "alternate";
       link.hreflang = code;
-      link.href = SITE + path;
+      link.href = href;
       link.dataset.hreflang = "";
       document.head.appendChild(link);
     }
-  }, [lang, dict, basePath]);
+  }, [lang, basePath]);
 }
 
 // Detection runs once per page load, on the first English URL a visitor opens.
@@ -120,8 +135,9 @@ export function LangLayout() {
   // A visitor arriving on an English URL with a different saved or browser
   // language is sent to that language before anything renders. Only the very
   // first render of the page load checks, so choosing English later sticks.
+  // Never during the build-time pre-render, which has no visitor.
   let detected = null;
-  if (!detectionDone && prefix === undefined) {
+  if (!detectionDone && prefix === undefined && typeof window !== "undefined") {
     const preferred = preferredLanguage();
     if (preferred !== DEFAULT_LANG) detected = preferred;
   }
@@ -134,7 +150,7 @@ export function LangLayout() {
     () => ({ lang, d: dict, en: DICTS.en, lp: (path) => localize(lang, path) }),
     [lang, dict],
   );
-  useDocumentLanguage(valid ? lang : DEFAULT_LANG, dict, basePath);
+  useDocumentLanguage(valid ? lang : DEFAULT_LANG, basePath);
 
   if (prefix === DEFAULT_LANG) {
     // /en/about -> /about
