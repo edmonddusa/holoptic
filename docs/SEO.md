@@ -1,6 +1,6 @@
 # SEO: holoptic.org
 
-How holoptic.org is set up for search engines and link previews, what to do when you change the site, and what to check over time. The Private AI site has its own copy of this document in the `holoptic-ai` repository (`docs/SEO.md`); the two sites are set up the same way.
+How holoptic.org is set up for search engines and link previews, what to do when you change the site, and what to check over time. Three sites are set up this way, each with its own copy of this document: holoptic.org (the `holoptic.org` repository), ai.holoptic.org (the `holoptic-ai` repository) and nogodsbutours.art (the `nogodsbutours` repository). nogodsbutours.art is a separate, non-company site built with Astro rather than React, so it shares the approach and the Google and Bing accounts, but not the structured data or the code.
 
 Last reviewed: 1 December 2026.
 
@@ -44,8 +44,11 @@ In order, all on 1 December 2026:
 | `95ec9c0` | Faster mobile loading | Mobile largest paint was 4.4–5.6 s: phones got the 3200px photos, heroes downloaded twice, fonts were `@import`-ed and icons were inlined into the JS. Now 1.9–2.3 s. |
 | `4e8f5d9` | IndexNow on every deploy | Bing and others learn about changed pages within hours instead of days. |
 | `de3d056` | Hydrate the pre-rendered pages | React was drawing every page again over the pre-rendered HTML, so entrance animations played twice. |
+| `f574dc0` | Alt text for the link-preview image (`og:image:alt`, `twitter:image:alt`) | Platforms that show the preview, and screen readers on them, had no description of the image. |
 
 Outside the code: the site was verified in Google Search Console and Bing Webmaster Tools, the sitemap was submitted to both, and indexing was requested for the main pages.
+
+Checked again on 1 December 2026, after the same work on nogodsbutours.art: every page has one `<h1>` and its headings in order, and every image has alt text. The only gap, alt text for the link-preview image, was fixed in `f574dc0`.
 
 ## How it works
 
@@ -66,6 +69,8 @@ In the browser, `src/main.jsx` hydrates the pre-rendered HTML instead of drawing
 - `<html lang>`, `<title>` and the meta description;
 - the canonical URL and `hreflang` alternates (all 7 languages plus `x-default`, which points to English);
 - the Open Graph and Twitter tags (`og:title`, `og:description`, `og:url`, `og:locale` and `og:locale:alternate`).
+
+The preview image and its alt text (`og:image`, `og:image:alt`, `twitter:image`, `twitter:image:alt`) are the same on every page and language, and live in `index.html`. The alt text transcribes the image ("The Holoptic logo, a golden emblem, beside the words Holoptic, Technology Engineering"), so it needs no translation.
 
 Titles and descriptions live in each language file under `meta.pages.<page>`; Home uses `meta.title` and `meta.description`. Keep titles near 60 characters and descriptions near 150, which is what search results show.
 
@@ -108,8 +113,8 @@ On every push to `main`, the build job runs `scripts/indexnow.mjs`. It compares 
 
 | Service | Where | Notes |
 | --- | --- | --- |
-| Google Search Console | <https://search.google.com/search-console?resource_id=sc-domain%3Aholoptic.org> (add `&hl=en` for English) | **Domain** property `holoptic.org`: covers every URL on the domain, including `www`, `http` and `ai.holoptic.org`. Verified by a DNS TXT record (`google-site-verification=…`) on `@`. |
-| Bing Webmaster Tools | <https://www.bing.com/webmasters> | Imported from Search Console. Its index also feeds DuckDuckGo, Yahoo, Ecosia and ChatGPT search. |
+| Google Search Console | <https://search.google.com/search-console?resource_id=sc-domain%3Aholoptic.org> (add `&hl=en` for English) | **Domain** property `holoptic.org`: covers every URL on the domain, including `www`, `http` and `ai.holoptic.org`. Verified by a DNS TXT record (`google-site-verification=…`) on `@`. The same Google account also holds the separate `nogodsbutours.art` Domain property. |
+| Bing Webmaster Tools | <https://www.bing.com/webmasters> | Imported from Search Console. Its index also feeds DuckDuckGo, Yahoo, Ecosia and ChatGPT search. nogodsbutours.art was imported into the same account. |
 | DNS | Namecheap → Domain List → holoptic.org → Advanced DNS | Holds the Google verification TXT record (and the iCloud mail and SPF records). |
 | IndexNow | No account | The key file is the proof of ownership. |
 
@@ -145,7 +150,7 @@ Keep the `-1600` and `-3200` versions. Keep the `-1600` file around 100–180 KB
 
 - **Company details:** update `src/i18n/structuredData.js` here **and** in the `holoptic-ai` repository (same `@id`s).
 - **Square logo or preview image:** rebuild them with the commands in the README's assets section.
-- **Preview caches:** link previews are cached by LinkedIn and the other platforms. Refresh them with the [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/).
+- **Preview caches:** link previews are cached by LinkedIn and the other platforms. Refresh them with the [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/) or the [Facebook Sharing Debugger](https://developers.facebook.com/tools/debug/). If you change the preview image, update its alt text in `index.html` too.
 
 ### Before every push
 
@@ -172,7 +177,7 @@ Check weekly in Search Console:
 ### After significant changes
 
 - Re-run the Rich Results Test on a changed page: <https://search.google.com/test/rich-results>. Expertise should show **Breadcrumbs** and **Organization** with no errors. Missing street address and postal code are optional warnings and are fine.
-- Re-measure mobile speed if images, fonts or animations changed (see the README's Performance section).
+- Re-measure mobile speed if images, fonts or animations changed (see the README's Performance section), or check it with PageSpeed Insights: <https://pagespeed.web.dev/>.
 
 ### Yearly
 
@@ -191,6 +196,7 @@ Check weekly in Search Console:
 | "Duplicate, Google chose different canonical than user" | Google thinks two languages are the same page. | Check that the translation really differs and that its `hreflang` tags are present (quick checks below). |
 | Hydration error in the browser console | The first browser render differs from the pre-rendered HTML. | See the hydration rules in the README; decide visitor-dependent values in an effect. |
 | Deploy fails with "No artifacts named github-pages" | A GitHub API hiccup. | Re-run the failed job. The workflow uses separate build and deploy jobs to make this rare. |
+| Link preview shows an old image or none | The platform cached an earlier version. | Refresh it with the LinkedIn Post Inspector or the Facebook Sharing Debugger. |
 | IndexNow step shows 403 | The key file isn't reachable or doesn't match. | Check `https://holoptic.org/21a0927b8cb7b176a3ff87c15f4fc4db.txt` returns the key. |
 | IndexNow step shows 429 | Too many submissions. | It skips unchanged pages, so this should not happen. Check nothing is pushing repeatedly. |
 
