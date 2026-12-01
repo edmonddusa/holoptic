@@ -125,6 +125,8 @@ export default {
           "Linux",
           "Private Inferenz",
           "Datenkontrolle",
+          "MCP-Server",
+          "RAG",
         ],
       },
     ],

@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Lines, useI18n } from "../i18n/I18n";
 import HeroWater, { SCENES } from "../components/HeroWater";
+import TechIcon from "../components/TechIcon";
+import en from "../i18n/en";
 
 // Section anchors, in page order (Home cards link to these).
 const ids = ["cloud", "databases", "software", "private-ai"];
@@ -92,8 +94,11 @@ export default function Expertise() {
                   <h2>{group.title}</h2>
                   <p>{group.desc}</p>
                   <ul className="tech-tags" aria-label={t.techLabel}>
-                    {group.stack.map((tech) => (
-                      <li key={tech}>{tech}</li>
+                    {group.stack.map((tech, j) => (
+                      <li key={tech}>
+                        <TechIcon name={en.expertise.groups[i].stack[j]} />
+                        {tech}
+                      </li>
                     ))}
                   </ul>
                 </div>

@@ -714,12 +714,47 @@ a.service-card::after {
 }
 
 .tech-tags li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   padding: 6px 12px;
   border: 1px solid rgba(169, 129, 77, 0.35);
   background: #fbf9f5;
   font-size: 11px;
   letter-spacing: 0.05em;
   color: #8a6a3a;
+}
+
+/* Gold logo (the SVG as a mask), swapping to the brand colours on hover. */
+.tech-icon {
+  position: relative;
+  flex: none;
+  width: 15px;
+  height: 15px;
+}
+.tech-icon::before,
+.tech-icon img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: opacity 0.25s ease;
+}
+.tech-icon::before {
+  content: "";
+  background: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+}
+.tech-icon img {
+  object-fit: contain;
+  opacity: 0;
+}
+.tech-tags li:hover .tech-icon.has-color::before {
+  opacity: 0;
+}
+.tech-tags li:hover .tech-icon img {
+  opacity: 1;
 }
 
 .cta-inner p:not(.kicker) {

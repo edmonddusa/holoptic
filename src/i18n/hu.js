@@ -125,6 +125,8 @@ export default {
           "Linux",
           "Privát inferencia",
           "Adatkontroll",
+          "MCP-szerverek",
+          "RAG",
         ],
       },
     ],
