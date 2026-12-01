@@ -3,9 +3,9 @@ import { renderToString } from "react-dom/server";
 import { StaticRouter } from "react-router-dom/server";
 import { AppRoutes, PAGES } from "./App";
 import { LANGUAGES, localize } from "./i18n/languages";
-import { pageHead } from "./i18n/I18n";
+import { pageHead, SITE } from "./i18n/I18n";
 
-export { PAGES, LANGUAGES, localize, pageHead };
+export { PAGES, LANGUAGES, localize, pageHead, SITE };
 
 export function render(url) {
   return renderToString(

@@ -2,6 +2,9 @@
 // so GitHub Pages serves each URL with a 200 status, the full page text and
 // that page's own <head>, instead of the 404.html fallback.
 //
+// It also writes sitemap.xml (every page with its language alternates, from
+// the same pageHead() data as the pages' own tags) and robots.txt.
+//
 // Runs after `vite build` (the browser bundle in dist/) and
 // `vite build --ssr src/entry-server.jsx --outDir dist-ssr`.
 
@@ -13,7 +16,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = join(root, "dist");
 const ssrDir = join(root, "dist-ssr");
 
-const { render, pageHead, PAGES, LANGUAGES, localize } = await import(
+const { render, pageHead, PAGES, LANGUAGES, localize, SITE } = await import(
   pathToFileURL(join(ssrDir, "entry-server.js")).href
 );
 
@@ -91,6 +94,7 @@ function page(url, head) {
 await writeFile(join(dist, "404.html"), template);
 
 let count = 0;
+const sitemap = [];
 for (const { code } of LANGUAGES) {
   for (const path of PAGES) {
     const url = localize(code, path);
@@ -102,10 +106,41 @@ for (const { code } of LANGUAGES) {
       url === "/" ? "index.html" : `${url.slice(1)}.html`,
     );
     await mkdir(dirname(file), { recursive: true });
-    await writeFile(file, page(url, pageHead(code, path)));
+    const head = pageHead(code, path);
+    await writeFile(file, page(url, head));
+    sitemap.push(head);
     count++;
   }
 }
 
+// No <lastmod>: a build date on every URL would claim changes that did
+// not happen, and search engines learn to ignore an inaccurate one.
+const urlEntry = (head) =>
+  [
+    "  <url>",
+    `    <loc>${head.canonical}</loc>`,
+    ...head.alternates.map(
+      ([code, href]) =>
+        `    <xhtml:link rel="alternate" hreflang="${code}" href="${href}"/>`,
+    ),
+    "  </url>",
+  ].join("\n");
+await writeFile(
+  join(dist, "sitemap.xml"),
+  `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${sitemap.map(urlEntry).join("\n")}
+</urlset>
+`,
+);
+await writeFile(
+  join(dist, "robots.txt"),
+  `User-agent: *
+Allow: /
+
+Sitemap: ${SITE}/sitemap.xml
+`,
+);
+
 await rm(ssrDir, { recursive: true, force: true });
-console.log(`prerender: wrote ${count} pages`);
+console.log(`prerender: wrote ${count} pages, sitemap.xml and robots.txt`);

@@ -17,7 +17,7 @@ import fr from "./fr";
 import it from "./it";
 import es from "./es";
 
-const SITE = "https://holoptic.org";
+export const SITE = "https://holoptic.org";
 
 // Fill anything a translation leaves out with the English text.
 // Arrays merge item by item, so a translation can override just some fields.
