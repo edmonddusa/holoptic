@@ -90,6 +90,8 @@ export function pageHead(lang, basePath) {
     title: page.title,
     description: page.description,
     canonical: SITE + localize(lang, basePath),
+    locale: LANGUAGES.find((l) => l.code === lang).locale,
+    otherLocales: LANGUAGES.filter((l) => l.code !== lang).map((l) => l.locale),
     alternates: [
       ...LANGUAGES.map((l) => [l.code, SITE + localize(l.code, basePath)]),
       ["x-default", SITE + basePath],
@@ -107,6 +109,11 @@ function useDocumentLanguage(lang, basePath) {
     setMeta('meta[name="description"]', "content", head.description);
     setMeta('link[rel="canonical"]', "href", head.canonical);
     setMeta('meta[property="og:url"]', "content", head.canonical);
+    setMeta('meta[property="og:locale"]', "content", head.locale);
+    setMeta('meta[property="og:title"]', "content", head.title);
+    setMeta('meta[property="og:description"]', "content", head.description);
+    setMeta('meta[name="twitter:title"]', "content", head.title);
+    setMeta('meta[name="twitter:description"]', "content", head.description);
 
     document
       .querySelectorAll("link[data-hreflang]")
@@ -121,6 +128,11 @@ function useDocumentLanguage(lang, basePath) {
     }
   }, [lang, basePath]);
 }
+
+// Search engine and link-preview bots, by user agent.
+const CRAWLER =
+  /bot|crawl|spider|slurp|bingpreview|facebookexternalhit|embedly|quora link preview|outbrain|pinterest|vkshare|w3c_validator|whatsapp|telegram|skype|lighthouse|headless/i;
+const isCrawler = () => CRAWLER.test(navigator.userAgent || "");
 
 // Detection runs once per page load, on the first English URL a visitor opens.
 let detectionDone = false;
@@ -138,9 +150,15 @@ export function LangLayout() {
   // A visitor arriving on an English URL with a different saved or browser
   // language is sent to that language before anything renders. Only the very
   // first render of the page load checks, so choosing English later sticks.
-  // Never during the build-time pre-render, which has no visitor.
+  // Never during the build-time pre-render, which has no visitor, and never
+  // for crawlers: they must get the page at the URL they asked for.
   let detected = null;
-  if (!detectionDone && prefix === undefined && typeof window !== "undefined") {
+  if (
+    !detectionDone &&
+    prefix === undefined &&
+    typeof window !== "undefined" &&
+    !isCrawler()
+  ) {
     const preferred = preferredLanguage();
     if (preferred !== DEFAULT_LANG) detected = preferred;
   }

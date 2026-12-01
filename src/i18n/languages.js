@@ -1,15 +1,15 @@
 // Supported languages. English lives at the site root (/about); every other
-// language gets a URL prefix (/hu/about).
+// language gets a URL prefix (/hu/about). `locale` is the Open Graph og:locale.
 export const DEFAULT_LANG = "en";
 
 export const LANGUAGES = [
-  { code: "en", short: "EN", name: "English" },
-  { code: "hu", short: "HU", name: "Magyar" },
-  { code: "sv", short: "SV", name: "Svenska" },
-  { code: "de", short: "DE", name: "Deutsch" },
-  { code: "fr", short: "FR", name: "Français" },
-  { code: "it", short: "IT", name: "Italiano" },
-  { code: "es", short: "ES", name: "Español" },
+  { code: "en", locale: "en_US", short: "EN", name: "English" },
+  { code: "hu", locale: "hu_HU", short: "HU", name: "Magyar" },
+  { code: "sv", locale: "sv_SE", short: "SV", name: "Svenska" },
+  { code: "de", locale: "de_DE", short: "DE", name: "Deutsch" },
+  { code: "fr", locale: "fr_FR", short: "FR", name: "Français" },
+  { code: "it", locale: "it_IT", short: "IT", name: "Italiano" },
+  { code: "es", locale: "es_ES", short: "ES", name: "Español" },
 ];
 
 const CODES = new Set(LANGUAGES.map((l) => l.code));
