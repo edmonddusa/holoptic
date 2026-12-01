@@ -3,6 +3,7 @@ import { Lines, useI18n } from "../i18n/I18n";
 import EnterpriseExperience from "../components/EnterpriseExperience";
 import WaveField from "../components/WaveField";
 import EmblemParticles from "../components/EmblemParticles";
+import HeroWater from "../components/HeroWater";
 
 // Which Expertise section each "What we do" card links to.
 const SERVICE_SLUGS = ["cloud", "databases", "software", "private-ai"];
@@ -20,6 +21,8 @@ export default function Home() {
   return (
     <>
       <section className="hero">
+        <HeroWater className="hero-water" />
+        <div className="hero-shade" aria-hidden="true" />
         <div className="hero-grid" aria-hidden="true" />
         <div className="container hero-content">
           <div className="eyebrow">

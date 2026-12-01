@@ -5,16 +5,28 @@
    Photo by Nagy Virág Anna on Unsplash. */
 .hero {
   background-color: #081827;
-  background-image:
+  background-image: url('/images/budapest-chain-bridge-night-3200.webp');
+  background-image: image-set(url('/images/budapest-chain-bridge-night-1600.webp') 1x, url('/images/budapest-chain-bridge-night-3200.webp') 2x);
+  background-size: cover;
+  background-position: center 30%;
+}
+/* The animated river (HeroWater) sits over the static photo, and the shade
+   sits over both so the text keeps the same contrast either way. */
+.hero-water,
+.hero-shade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.hero-water { z-index: -2; display: block; opacity: 0; transition: opacity .8s ease; }
+.hero-water.is-ready { opacity: 1; }
+.hero-shade {
+  z-index: -1;
+  background:
     linear-gradient(90deg, rgba(5,19,31,.94) 0%, rgba(6,23,37,.82) 30%, rgba(7,23,36,.35) 58%, rgba(7,23,36,0) 100%),
-    linear-gradient(0deg, rgba(6,20,32,.55) 0%, transparent 40%),
-    url('/images/budapest-chain-bridge-night-3200.webp');
-  background-image:
-    linear-gradient(90deg, rgba(5,19,31,.94) 0%, rgba(6,23,37,.82) 30%, rgba(7,23,36,.35) 58%, rgba(7,23,36,0) 100%),
-    linear-gradient(0deg, rgba(6,20,32,.55) 0%, transparent 40%),
-    image-set(url('/images/budapest-chain-bridge-night-1600.webp') 1x, url('/images/budapest-chain-bridge-night-3200.webp') 2x);
-  background-size: cover, cover, cover;
-  background-position: center, center, center 30%;
+    linear-gradient(0deg, rgba(6,20,32,.55) 0%, transparent 40%);
 }
 .hero-grid, .hero-ornament { display: none; }
 .section-wave {
@@ -53,15 +65,8 @@
   pointer-events: none;
 }
 @media (max-width: 850px) {
-  .hero {
-    background-image:
-      linear-gradient(90deg, rgba(5,19,31,.9), rgba(5,19,31,.6)),
-      url('/images/budapest-chain-bridge-night-3200.webp');
-    background-image:
-      linear-gradient(90deg, rgba(5,19,31,.9), rgba(5,19,31,.6)),
-      image-set(url('/images/budapest-chain-bridge-night-1600.webp') 1x, url('/images/budapest-chain-bridge-night-3200.webp') 2x);
-    background-position: center, 30% center;
-  }
+  .hero { background-position: 30% center; }
+  .hero-shade { background: linear-gradient(90deg, rgba(5,19,31,.9), rgba(5,19,31,.6)); }
 }
 /* Enterprise Experience */
 
