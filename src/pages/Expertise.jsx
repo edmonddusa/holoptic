@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Lines, useI18n } from "../i18n/I18n";
+import HeroWater, { SCENES } from "../components/HeroWater";
 
 // Section anchors, in page order (Home cards link to these).
 const ids = ["cloud", "databases", "software", "private-ai"];
@@ -49,6 +50,8 @@ export default function Expertise() {
   return (
     <>
       <section className="page-hero expertise-hero">
+        <HeroWater className="hero-water" scene={SCENES.parliament} />
+        <div className="hero-shade expertise-shade" aria-hidden="true" />
         <div className="container">
           <p className="kicker">{t.kicker}</p>
           <h1>

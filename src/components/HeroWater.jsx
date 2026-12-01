@@ -1,15 +1,66 @@
 import { useEffect, useRef } from "react";
 
-// Animates the Danube in the hero photo with plain WebGL. The photo is drawn
-// with the same crop as the CSS `background-size: cover` it replaces; below
-// the waterline each pixel is shifted by a few travelling waves, so the gold
-// reflections ripple and glint. The CSS background stays underneath as the
-// fallback when WebGL is missing or the user prefers reduced motion.
+// Animates the river in a hero photo with plain WebGL. The photo is drawn
+// with the same crop as the CSS `background-size: cover` it sits on; inside a
+// hand-traced water mask each pixel is shifted by a drifting ripple field, so
+// the reflections flow left to right with the current. The CSS background
+// stays underneath as the fallback when WebGL is missing or the user prefers
+// reduced motion.
 
-const SOURCES = [
-  { src: "/images/budapest-chain-bridge-night-1600.webp", width: 1600 },
-  { src: "/images/budapest-chain-bridge-night-3200.webp", width: 3200 },
-];
+// Each scene: the photo, the water outline (pixels in a `size` frame), the
+// rows where the water starts (`horizon`) and where perspective depth would
+// reach 1 (`near`, past the bottom when the river is far away), how strongly
+// perspective shrinks the far water (`far`: small for a river running out to
+// the horizon, large for one seen from above), the ripple `scale` and
+// strength (`amp`), and the CSS background-position it mirrors.
+export const SCENES = {
+  chainBridge: {
+    sources: [
+      { src: "/images/budapest-chain-bridge-night-1600.webp", width: 1600 },
+      { src: "/images/budapest-chain-bridge-night-3200.webp", width: 3200 },
+    ],
+    size: [1600, 1067],
+    // Everything below the embankment; the left pier's footing reaches lower.
+    water: [
+      [0, 499], [208, 499], [240, 555], [480, 555], [512, 499],
+      [1600, 499], [1600, 1067], [0, 1067],
+    ],
+    horizon: 0.468,
+    near: 1.0,
+    edge: 0.04,
+    far: 0.06,
+    scale: 1.0,
+    amp: 1.0,
+    position: { desktop: [0.5, 0.3], mobile: [0.3, 0.5], mobileQuery: "(max-width: 850px)" },
+  },
+  parliament: {
+    sources: [
+      { src: "/images/budapest-parliament-blue-hour-1600.webp", width: 1600 },
+      { src: "/images/budapest-parliament-blue-hour-3200.webp", width: 3200 },
+    ],
+    size: [3200, 2400],
+    // The river between the Pest embankment and the Buda rooftops, stopping
+    // short of the tree and the church tower that stand in front of it.
+    water: [
+      [0, 1540], [800, 1575], [1600, 1615], [2200, 1650], [2480, 1690],
+      [2650, 1690], [2940, 1680],
+      [2940, 1975], [2900, 1965], [2830, 1980], [2730, 1995], [2400, 2010],
+      [2390, 1920], [2360, 1870], [2300, 1860], [2160, 1835], [1900, 1825],
+      [1770, 1815], [1770, 1640], [1655, 1640], [1655, 1795], [1600, 1785],
+      [1480, 1780], [1440, 1750], [1400, 1795], [1340, 1835], [1300, 1860],
+      [1250, 1840], [1200, 1820], [1100, 1780], [990, 1745], [900, 1750],
+      [780, 1755], [760, 1690], [560, 1690], [520, 1725], [450, 1725],
+      [320, 1740], [200, 1765], [40, 1795], [0, 1790],
+    ],
+    horizon: 0.642,
+    near: 1.08,
+    edge: 0.02,
+    far: 0.5,
+    scale: 3.0,
+    amp: 0.13,
+    position: { desktop: [0.5, 0.58], mobile: [0.6, 0.5], mobileQuery: "(max-width: 700px)" },
+  },
+};
 
 const VERTEX = `
 attribute vec2 aPos;
@@ -23,6 +74,12 @@ void main() {
 const FRAGMENT = `
 precision highp float;
 uniform sampler2D uImage;
+uniform sampler2D uWater;  // 1 inside the traced river, 0 elsewhere
+uniform vec2 uDepth;       // horizon row, near row
+uniform float uEdge;       // depth over which the effect fades in
+uniform float uAmp;
+uniform float uFar;
+uniform float uRipple;
 uniform vec2 uScale;   // screen uv -> image uv
 uniform vec2 uOffset;
 uniform float uTime;
@@ -37,12 +94,6 @@ float noise(vec2 p) {
   f = f * f * (3.0 - 2.0 * f);
   return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x),
              mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);
-}
-
-// Where the water starts, in image uv. The left pier's footing reaches lower.
-float horizon(float x) {
-  float pier = smoothstep(0.13, 0.15, x) * (1.0 - smoothstep(0.30, 0.32, x));
-  return mix(0.468, 0.52, pier);
 }
 
 // The river surface. The current carries the whole pattern left to right
@@ -64,16 +115,15 @@ float surface(vec2 p, float t) {
 
 void main() {
   vec2 uv = vScreen * uScale + uOffset;
-  float h = horizon(uv.x);
-  float depth = clamp((uv.y - h) / (1.0 - h), 0.0, 1.0);
-  float water = smoothstep(0.0, 0.04, depth);
+  float depth = clamp((uv.y - uDepth.x) / (uDepth.y - uDepth.x), 0.0, 1.0);
+  float water = texture2D(uWater, uv).r * smoothstep(0.0, uEdge, depth);
   float t = uTime;
 
   // Project the pixel onto a flat river seen in perspective: distance z
   // grows towards the horizon, and the river's x widens with distance.
   // Ripples are wider than they are deep, so x is sampled more coarsely.
-  float z = 1.0 / (depth + 0.06);
-  vec2 p = vec2((uv.x - 0.5) * z * 2.2, z * 5.0);
+  float z = 1.0 / (depth + uFar);
+  vec2 p = vec2((uv.x - 0.5) * z * 2.2, z * 5.0) * uRipple;
 
   // Surface slope by finite differences; the slope bends the reflection.
   vec2 e = vec2(0.08, 0.0);
@@ -81,16 +131,15 @@ void main() {
   float sy = surface(p + e.yx, t) - surface(p - e.yx, t);
 
   // Nearby ripples move the image further on screen than distant ones.
-  float amp = 0.06 / z * water;
+  float amp = 0.06 / z * uAmp * water;
   vec2 shift = vec2(sx, sy * 0.6) * amp;
   vec2 suv = clamp(uv + shift, vec2(0.0), vec2(1.0));
-  // Never pull the bridge or embankment down into the water.
-  suv.y = max(suv.y, mix(uv.y, h + 0.002, water));
+  // Only ever pull from inside the river, never the bank or the rooftops.
+  suv = mix(uv, suv, texture2D(uWater, suv).r);
   vec3 c = texture2D(uImage, suv).rgb;
 
   // Ripple faces tilted towards the lights catch a little more of them.
   c *= 1.0 + clamp(sy * 2.5, -0.25, 0.35) * water;
-
 
   gl_FragColor = vec4(c, 1.0);
 }
@@ -118,7 +167,25 @@ function makeTexture(gl, unit, source) {
   return texture;
 }
 
-export default function HeroWater({ className }) {
+// Rasterises the traced outline into a soft-edged mask texture.
+function waterMask(scene) {
+  const [sw, sh] = scene.size;
+  const w = 1024;
+  const h = Math.round((w * sh) / sw);
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  ctx.filter = "blur(1.5px)";
+  ctx.fillStyle = "#fff";
+  ctx.beginPath();
+  scene.water.forEach(([x, y], i) => ctx[i ? "lineTo" : "moveTo"]((x / sw) * w, (y / sh) * h));
+  ctx.closePath();
+  ctx.fill();
+  return canvas;
+}
+
+export default function HeroWater({ className, scene = SCENES.chainBridge }) {
   const canvasRef = useRef(null);
 
   useEffect(() => {
@@ -153,9 +220,17 @@ export default function HeroWater({ className }) {
     const uScale = gl.getUniformLocation(program, "uScale");
     const uOffset = gl.getUniformLocation(program, "uOffset");
     const uTime = gl.getUniformLocation(program, "uTime");
+    gl.uniform1i(gl.getUniformLocation(program, "uImage"), 0);
+    gl.uniform1i(gl.getUniformLocation(program, "uWater"), 1);
+    gl.uniform2f(gl.getUniformLocation(program, "uDepth"), scene.horizon, scene.near);
+    gl.uniform1f(gl.getUniformLocation(program, "uEdge"), scene.edge);
+    gl.uniform1f(gl.getUniformLocation(program, "uAmp"), scene.amp);
+    gl.uniform1f(gl.getUniformLocation(program, "uFar"), scene.far);
+    gl.uniform1f(gl.getUniformLocation(program, "uRipple"), scene.scale);
 
     let image = null;
     let texture = null;
+    let maskTexture = null;
     let frame = 0;
     let visible = true;
     let disposed = false;
@@ -175,8 +250,8 @@ export default function HeroWater({ className }) {
       const s = Math.max(w / iw, h / ih);
       const sw = iw * s;
       const sh = ih * s;
-      const mobile = window.matchMedia("(max-width: 850px)").matches;
-      const [px, py] = mobile ? [0.3, 0.5] : [0.5, 0.3];
+      const { desktop, mobile, mobileQuery } = scene.position;
+      const [px, py] = window.matchMedia(mobileQuery).matches ? mobile : desktop;
       gl.uniform2f(uScale, w / sw, h / sh);
       gl.uniform2f(uOffset, ((sw - w) * px) / sw, ((sh - h) * py) / sh);
     }
@@ -213,8 +288,8 @@ export default function HeroWater({ className }) {
     const wanted = canvas.clientWidth * Math.min(window.devicePixelRatio || 1, 2);
     const maxTexture = gl.getParameter(gl.MAX_TEXTURE_SIZE);
     const source =
-      SOURCES.find((s) => s.width >= wanted && s.width <= maxTexture) ||
-      SOURCES.filter((s) => s.width <= maxTexture).pop();
+      scene.sources.find((s) => s.width >= wanted && s.width <= maxTexture) ||
+      scene.sources.filter((s) => s.width <= maxTexture).pop();
 
     const img = new Image();
     img.decoding = "async";
@@ -223,6 +298,7 @@ export default function HeroWater({ className }) {
       .decode()
       .then(() => {
         if (disposed) return;
+        maskTexture = makeTexture(gl, gl.TEXTURE1, waterMask(scene));
         texture = makeTexture(gl, gl.TEXTURE0, img);
         image = img;
         layout();
@@ -241,10 +317,11 @@ export default function HeroWater({ className }) {
       // Free resources but keep the context: StrictMode re-runs this effect
       // on the same canvas, and a lost context could not be reused.
       if (texture) gl.deleteTexture(texture);
+      if (maskTexture) gl.deleteTexture(maskTexture);
       gl.deleteBuffer(buffer);
       gl.deleteProgram(program);
     };
-  }, []);
+  }, [scene]);
 
   return <canvas ref={canvasRef} className={className} aria-hidden="true" />;
 }
