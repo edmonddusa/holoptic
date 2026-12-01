@@ -1,5 +1,8 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Lines, useI18n } from "../i18n/I18n";
+import en from "../i18n/en";
+import TechIcon from "../components/TechIcon";
 import EnterpriseExperience from "../components/EnterpriseExperience";
 import WaveField from "../components/WaveField";
 import EmblemParticles from "../components/EmblemParticles";
@@ -18,6 +21,9 @@ function trackPointer(e) {
 export default function Home() {
   const { d, lp } = useI18n();
   const t = d.home;
+  // Brand-colour logos load only once someone hovers a card's tech list.
+  const [logoColors, setLogoColors] = useState(false);
+  const wantColors = () => setLogoColors(true);
   return (
     <>
       <section className="hero">
@@ -75,7 +81,18 @@ export default function Home() {
                 </div>
                 <h3>{s.title}</h3>
                 <p>{s.desc}</p>
-                <div className="service-tech">{s.tech}</div>
+                <ul className="service-tech" onPointerEnter={wantColors}>
+                  {/* The same tags as the matching Expertise section. */}
+                  {d.expertise.groups[i].stack.map((tech, j) => (
+                    <li key={tech}>
+                      <TechIcon
+                        name={en.expertise.groups[i].stack[j]}
+                        withColor={logoColors}
+                      />
+                      {tech}
+                    </li>
+                  ))}
+                </ul>
               </Link>
             ))}
           </div>
@@ -87,6 +104,29 @@ export default function Home() {
         </div>
       </section>
       <EnterpriseExperience />
+      {/* Light, so it sits between the dark Enterprise and Approach bands. */}
+      <section className="section section-light">
+        <div className="container">
+          <div className="section-heading">
+            <div>
+              <p className="kicker">{t.securityKicker}</p>
+              <h2>
+                <Lines lines={t.securityTitle} emLast />
+              </h2>
+            </div>
+            <p>{t.securityLead}</p>
+          </div>
+          <ul className="security-grid">
+            {t.security.map((item, i) => (
+              <li key={i}>
+                <span className="security-index">0{i + 1}</span>
+                <h3>{item.title}</h3>
+                <p>{item.desc}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
       <section className="section section-dark">
         <div className="container statement">
           <div>

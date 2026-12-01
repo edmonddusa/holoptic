@@ -72,10 +72,35 @@ export default {
       {
         title: "Sistemi di IA privata",
         desc: "Inferenza on-premise, adozione dell’IA attenta alla privacy e integrazione concreta nei processi esistenti.",
-        tech: "Inferenza locale · Linux · Sovranità dei dati",
       },
     ],
     viewAll: "Vedi tutte le competenze",
+    securityKicker: "SICUREZZA FIN DALLA PROGETTAZIONE",
+    securityTitle: ["Sicurezza integrata,", "non aggiunta dopo."],
+    securityLead:
+      "Ogni sistema su cui lavoriamo è progettato per resistere a minacce reali e ad audit, non solo per spuntare una checklist.",
+    security: [
+      {
+        title: "Accessi e identità",
+        desc: "IAM a privilegio minimo, gestione dei segreti e single sign-on.",
+      },
+      {
+        title: "Protezione dei dati",
+        desc: "Cifratura a riposo e in transito, backup verificati e residenza dei dati nell’UE.",
+      },
+      {
+        title: "Infrastruttura rafforzata",
+        desc: "Hardening di Linux, segmentazione di rete e gestione rigorosa delle patch.",
+      },
+      {
+        title: "Rilascio sicuro",
+        desc: "Controlli sulla supply chain nella CI/CD, con scansione di dipendenze e container.",
+      },
+      {
+        title: "Pronti per la conformità",
+        desc: "Architettura orientata a GDPR e NIS2, con audit trail chiari.",
+      },
+    ],
     approachKicker: "IL NOSTRO APPROCCIO",
     approachTitle: ["L’architettura conta.", "L’esecuzione conta di più."],
     approachText:
@@ -84,6 +109,7 @@ export default {
       "Decisioni guidate dall’ingegneria",
       "Realizzazione pensata per la produzione",
       "Manutenibilità a lungo termine",
+      "Sicurezza come impostazione predefinita",
     ],
     moreAbout: "Scopri di più su Holoptic →",
     aiKicker: "COMPETENZA SPECIALISTICA",

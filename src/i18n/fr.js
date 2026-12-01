@@ -71,10 +71,35 @@ export default {
       {
         title: "Systèmes d’IA privée",
         desc: "Inférence sur site, déploiement d’IA respectueux de la confidentialité et intégration concrète dans les processus existants.",
-        tech: "Inférence locale · Linux · Souveraineté des données",
       },
     ],
     viewAll: "Voir toutes nos compétences",
+    securityKicker: "SÉCURITÉ DÈS LA CONCEPTION",
+    securityTitle: ["La sécurité intégrée,", "pas ajoutée après coup."],
+    securityLead:
+      "Chaque système sur lequel nous intervenons est conçu pour résister aux menaces réelles et aux audits, pas seulement pour cocher une liste.",
+    security: [
+      {
+        title: "Accès et identité",
+        desc: "IAM au moindre privilège, gestion des secrets et authentification unique (SSO).",
+      },
+      {
+        title: "Protection des données",
+        desc: "Chiffrement au repos et en transit, sauvegardes testées et hébergement des données dans l’UE.",
+      },
+      {
+        title: "Infrastructure durcie",
+        desc: "Durcissement Linux, segmentation réseau et gestion rigoureuse des correctifs.",
+      },
+      {
+        title: "Livraison sécurisée",
+        desc: "Contrôles de la chaîne d’approvisionnement en CI/CD, analyse des dépendances et des conteneurs.",
+      },
+      {
+        title: "Prêt pour la conformité",
+        desc: "Architecture pensée pour le RGPD et NIS2, avec des pistes d’audit claires.",
+      },
+    ],
     approachKicker: "NOTRE APPROCHE",
     approachTitle: ["L’architecture compte.", "L’exécution compte davantage."],
     approachText:
@@ -83,6 +108,7 @@ export default {
       "Des décisions guidées par l’ingénierie",
       "Une livraison pensée pour la production",
       "Une maintenabilité à long terme",
+      "Sécurité par défaut",
     ],
     moreAbout: "En savoir plus sur Holoptic →",
     aiKicker: "COMPÉTENCE SPÉCIALISÉE",

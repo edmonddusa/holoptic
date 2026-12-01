@@ -60,25 +60,47 @@ export default {
       {
         title: "Cloud & Infrastructure",
         desc: "Cloud architecture, migrations, infrastructure as code, container platforms, and reliable delivery pipelines.",
-        tech: "AWS · Terraform · Kubernetes · CI/CD",
       },
       {
         title: "Database Engineering",
         desc: "Performance, resilience, observability, and hands-on operational expertise for business-critical data systems.",
-        tech: "PostgreSQL · Cassandra · MySQL · DynamoDB",
       },
       {
         title: "Software Engineering",
         desc: "Well-architected applications, robust backend services, modern interfaces, and maintainable integrations.",
-        tech: "Java · Kotlin · Node.js · React · TypeScript",
       },
       {
         title: "Private AI Systems",
         desc: "On-premises inference, privacy-conscious AI deployment, and practical integration into existing workflows.",
-        tech: "Local inference · Linux · Data sovereignty",
       },
     ],
     viewAll: "View all capabilities",
+    securityKicker: "SECURITY BY DESIGN",
+    securityTitle: ["Security built in,", "not bolted on."],
+    securityLead:
+      "Every system we touch is designed to withstand real-world threats and audits, not just to pass a checklist.",
+    security: [
+      {
+        title: "Access & identity",
+        desc: "Least-privilege IAM, secrets management, and single sign-on.",
+      },
+      {
+        title: "Data protection",
+        desc: "Encryption at rest and in transit, tested backups, and EU data residency.",
+      },
+      {
+        title: "Hardened infrastructure",
+        desc: "Linux hardening, network segmentation, and disciplined patching.",
+      },
+      {
+        title: "Secure delivery",
+        desc: "Supply-chain checks in CI/CD, with dependency and container scanning.",
+      },
+      {
+        title: "Compliance-ready",
+        desc: "GDPR- and NIS2-aware architecture with clear audit trails.",
+      },
+    ],
     approachKicker: "OUR APPROACH",
     approachTitle: ["Architecture matters.", "Execution matters more."],
     approachText:
@@ -87,6 +109,7 @@ export default {
       "Engineering-led decisions",
       "Production-minded delivery",
       "Long-term maintainability",
+      "Secure by default",
     ],
     moreAbout: "More about Holoptic →",
     aiKicker: "SPECIALIST CAPABILITY",

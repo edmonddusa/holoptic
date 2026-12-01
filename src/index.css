@@ -749,11 +749,85 @@ a.service-card::after {
   object-fit: contain;
   opacity: 0;
 }
-.tech-tags li:hover .tech-icon.has-color::before {
+.tech-tags li:hover .tech-icon.has-color::before,
+.service-card:hover .tech-icon.has-color::before {
   opacity: 0;
 }
-.tech-tags li:hover .tech-icon img {
+.tech-tags li:hover .tech-icon img,
+.service-card:hover .tech-icon img {
   opacity: 1;
+}
+
+/* Home "Security by design": five points in a ruled row. */
+.security-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: #d8d8d1;
+  border: 1px solid #d8d8d1;
+}
+.security-grid li {
+  background: var(--cream);
+  padding: 30px 26px 32px;
+  border-top: 2px solid transparent;
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+.security-grid li:hover {
+  border-top-color: var(--gold);
+  background: #fbf9f5;
+}
+.security-index {
+  color: #a9814d;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+}
+.security-grid h3 {
+  font-family: "Libre Baskerville", Georgia, serif;
+  font-size: 18px;
+  line-height: 1.35;
+  margin: 22px 0 12px;
+}
+.security-grid p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+@media (max-width: 1000px) {
+  .security-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  /* The odd fifth item takes the whole last row instead of leaving a gap. */
+  .security-grid li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 580px) {
+  .security-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Home "What we do" cards: the tech line with the same logos. */
+ul.service-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  padding: 0;
+  margin-bottom: 0;
+  list-style: none;
+}
+ul.service-tech li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+ul.service-tech .tech-icon {
+  width: 13px;
+  height: 13px;
 }
 
 .cta-inner p:not(.kicker) {

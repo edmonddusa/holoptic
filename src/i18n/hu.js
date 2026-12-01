@@ -72,10 +72,35 @@ export default {
       {
         title: "Privát MI-rendszerek",
         desc: "Helyben futó inferencia, adatvédelmet szem előtt tartó MI-telepítés és gyakorlati integráció a meglévő munkafolyamatokba.",
-        tech: "Helyi inferencia · Linux · Adatszuverenitás",
       },
     ],
     viewAll: "Összes szakterület",
+    securityKicker: "BIZTONSÁG AZ ALAPOKTÓL",
+    securityTitle: ["Beépített biztonság,", "nem utólagos foltozás."],
+    securityLead:
+      "Minden rendszert, amelyen dolgozunk, úgy tervezünk, hogy ellenálljon a valós fenyegetéseknek és az auditoknak – ne csak egy ellenőrzőlistát teljesítsen.",
+    security: [
+      {
+        title: "Hozzáférés és identitás",
+        desc: "Legkisebb jogosultság elvű IAM, titokkezelés és egyszeri bejelentkezés (SSO).",
+      },
+      {
+        title: "Adatvédelem",
+        desc: "Titkosítás tároláskor és átvitelkor, tesztelt mentések, EU-n belüli adattárolás.",
+      },
+      {
+        title: "Megerősített infrastruktúra",
+        desc: "Linux-hardening, hálózati szegmentálás és fegyelmezett frissítéskezelés.",
+      },
+      {
+        title: "Biztonságos kiadás",
+        desc: "Ellátási lánc ellenőrzése a CI/CD-ben, függőségek és konténerek szkennelése.",
+      },
+      {
+        title: "Megfelelőségre felkészítve",
+        desc: "GDPR és NIS2 szempontjait követő architektúra, átlátható auditnaplókkal.",
+      },
+    ],
     approachKicker: "MEGKÖZELÍTÉSÜNK",
     approachTitle: ["Az architektúra számít.", "A megvalósítás még inkább."],
     approachText:
@@ -84,6 +109,7 @@ export default {
       "Mérnöki szempontú döntések",
       "Éles üzemre tervezett megvalósítás",
       "Hosszú távú karbantarthatóság",
+      "Alapértelmezetten biztonságos",
     ],
     moreAbout: "Bővebben a Holopticról →",
     aiKicker: "KIEMELT SZAKTERÜLET",

@@ -71,10 +71,35 @@ export default {
       {
         title: "Privata AI-system",
         desc: "Lokal inferens, integritetsmedveten AI-driftsättning och praktisk integration i befintliga arbetsflöden.",
-        tech: "Lokal inferens · Linux · Datasuveränitet",
       },
     ],
     viewAll: "Se alla kompetenser",
+    securityKicker: "SÄKERHET FRÅN START",
+    securityTitle: ["Säkerhet inbyggd,", "inte påklistrad."],
+    securityLead:
+      "Varje system vi arbetar med är utformat för att stå emot verkliga hot och granskningar – inte bara för att bocka av en checklista.",
+    security: [
+      {
+        title: "Åtkomst och identitet",
+        desc: "IAM med minsta behörighet, hantering av hemligheter och single sign-on.",
+      },
+      {
+        title: "Dataskydd",
+        desc: "Kryptering i vila och under överföring, testade säkerhetskopior och datalagring inom EU.",
+      },
+      {
+        title: "Härdad infrastruktur",
+        desc: "Linuxhärdning, nätverkssegmentering och disciplinerad patchning.",
+      },
+      {
+        title: "Säker leverans",
+        desc: "Kontroller av leveranskedjan i CI/CD, med skanning av beroenden och containrar.",
+      },
+      {
+        title: "Redo för regelefterlevnad",
+        desc: "Arkitektur anpassad för GDPR och NIS2, med tydliga granskningsspår.",
+      },
+    ],
     approachKicker: "VÅRT ARBETSSÄTT",
     approachTitle: [
       "Arkitektur spelar roll.",
@@ -86,6 +111,7 @@ export default {
       "Ingenjörsdrivna beslut",
       "Leverans med drift i fokus",
       "Långsiktig underhållbarhet",
+      "Säkert som standard",
     ],
     moreAbout: "Mer om Holoptic →",
     aiKicker: "SPECIALISTKOMPETENS",

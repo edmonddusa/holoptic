@@ -72,10 +72,35 @@ export default {
       {
         title: "Private KI-Systeme",
         desc: "On-Premises-Inferenz, datenschutzbewusster KI-Einsatz und praxisnahe Integration in bestehende Abläufe.",
-        tech: "Lokale Inferenz · Linux · Datensouveränität",
       },
     ],
     viewAll: "Alle Kompetenzen ansehen",
+    securityKicker: "SICHERHEIT VON ANFANG AN",
+    securityTitle: ["Sicherheit eingebaut,", "nicht nachgerüstet."],
+    securityLead:
+      "Jedes System, an dem wir arbeiten, ist darauf ausgelegt, realen Bedrohungen und Audits standzuhalten – nicht nur eine Checkliste zu erfüllen.",
+    security: [
+      {
+        title: "Zugriff & Identität",
+        desc: "Least-Privilege-IAM, Secrets-Management und Single Sign-on.",
+      },
+      {
+        title: "Datenschutz",
+        desc: "Verschlüsselung im Ruhezustand und bei der Übertragung, getestete Backups, Datenhaltung in der EU.",
+      },
+      {
+        title: "Gehärtete Infrastruktur",
+        desc: "Linux-Härtung, Netzwerksegmentierung und konsequentes Patching.",
+      },
+      {
+        title: "Sichere Auslieferung",
+        desc: "Lieferkettenprüfungen in CI/CD, Scans von Abhängigkeiten und Containern.",
+      },
+      {
+        title: "Compliance-bereit",
+        desc: "An DSGVO und NIS2 ausgerichtete Architektur mit nachvollziehbaren Audit-Trails.",
+      },
+    ],
     approachKicker: "UNSER ANSATZ",
     approachTitle: ["Architektur zählt.", "Umsetzung zählt noch mehr."],
     approachText:
@@ -84,6 +109,7 @@ export default {
       "Technisch fundierte Entscheidungen",
       "Umsetzung mit Blick auf den Betrieb",
       "Langfristige Wartbarkeit",
+      "Sicherheit als Standard",
     ],
     moreAbout: "Mehr über Holoptic →",
     aiKicker: "SPEZIALKOMPETENZ",
