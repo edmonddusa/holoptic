@@ -80,7 +80,7 @@ A visitor's first English URL redirects to their saved or browser language. Sear
 
 ### Sitemap and robots
 
-Both are written by the pre-render from the same `pageHead()` data as the pages, so they can't disagree. A new page or language appears automatically. The sitemap has no `<lastmod>`: a build date on every URL would be inaccurate, and search engines learn to ignore inaccurate ones.
+Both are written by the pre-render from the same `pageHead()` data as the pages, so they can't disagree. A new page or language appears automatically. Every URL's `<lastmod>` is `SITE_REVISED` in `scripts/prerender.mjs`: the last time what the pages serve changed (text, head tags, structured data, markup). It is never the build date, which would claim changes that did not happen, and search engines learn to ignore inaccurate dates. A date older than a real change is just as wrong: it tells them there is nothing new to crawl.
 
 ### Structured data
 
@@ -126,7 +126,8 @@ On every push to `main`, the build job runs `scripts/indexnow.mjs`. It compares 
 
 1. Edit the dictionary in `src/i18n/` (`en.js` is the master; other languages fall back to it).
 2. If the change alters what a page is about, update that page's `meta.pages.<page>` title and description too, in every language.
-3. Push. The deploy notifies IndexNow about the changed pages automatically. For Google, optionally run **URL inspection → Request indexing** on the most important changed URL.
+3. Set `SITE_REVISED` in `scripts/prerender.mjs` to today, so the sitemap's `<lastmod>` tells Google to recrawl. Do the same for any change to head tags, structured data or markup on every page.
+4. Push. The deploy notifies IndexNow about the changed pages automatically. For Google, optionally run **URL inspection → Request indexing** on the most important changed URL.
 
 ### Adding a page
 
