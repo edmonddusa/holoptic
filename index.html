@@ -3,6 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Decide before the first paint whether the header emblem draws itself
+         (first page of a visit only, see src/components/Emblem.jsx). Deciding
+         later, in React, showed the finished emblem, then wiped and redrew it. -->
+    <script>try{if(!sessionStorage.getItem('holoptic-emblem-drawn')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('em-intro')}catch(e){}</script>
 
     <!-- Primary SEO -->
     <title>Holoptic | Technology Engineering & Consulting</title>
