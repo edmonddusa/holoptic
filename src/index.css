@@ -347,7 +347,8 @@
   list-style: none;
 }
 
-.about-profiles a {
+.about-profiles a,
+.contact-linkedin a {
   color: #a07845;
   font-size: 13px;
   font-weight: 700;
@@ -357,9 +358,15 @@
 }
 
 .about-profiles a:hover,
-.about-profiles a:focus-visible {
+.about-profiles a:focus-visible,
+.contact-linkedin a:hover,
+.contact-linkedin a:focus-visible {
   color: #182b39;
   border-bottom-color: var(--gold);
+}
+
+.contact-grid .contact-linkedin {
+  margin: 14px 0 0;
 }
 
 /* About page — key facts and enterprise names */
