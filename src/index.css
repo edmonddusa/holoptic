@@ -318,6 +318,50 @@
   }
 }
 
+/* About page — founder and profile links */
+
+.about-founder {
+  margin-top: 34px;
+  padding-top: 26px;
+  border-top: 1px solid #d5d2cb;
+}
+
+.about-founder .kicker {
+  margin-bottom: 8px;
+}
+
+.about-grid .about-founder-name {
+  margin: 0;
+  font-family: 'Libre Baskerville', Georgia, serif;
+  font-size: 22px;
+  line-height: 1.4;
+  color: #182b39;
+}
+
+.about-profiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 26px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.about-profiles a {
+  color: #a07845;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.about-profiles a:hover,
+.about-profiles a:focus-visible {
+  color: #182b39;
+  border-bottom-color: var(--gold);
+}
+
 /* About page — key facts and enterprise names */
 
 .about-facts {
