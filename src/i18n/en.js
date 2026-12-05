@@ -15,7 +15,7 @@ export default {
       about: {
         title: "About Holoptic | Independent Tech Engineering in Budapest",
         description:
-          "Holoptic is an independent technology engineering consultancy in Budapest, with 25+ years of hands-on experience across software, automotive and finance.",
+          "Holoptic is an independent technology engineering consultancy in Budapest, with 26+ years of hands-on experience across software, automotive and finance.",
       },
       contact: {
         title: "Contact – Discuss Your Engineering Project | Holoptic",
@@ -49,7 +49,7 @@ export default {
     ctaExpertise: "Explore our expertise",
     ctaContact: "Discuss a project",
     foot: [
-      "25+ YEARS OF ENGINEERING EXPERIENCE",
+      "26+ YEARS OF ENGINEERING EXPERIENCE",
       "BASED IN EUROPE · WORKING INTERNATIONALLY",
     ],
     whatKicker: "WHAT WE DO",
@@ -200,13 +200,13 @@ export default {
     whoText: [
       "Holoptic is an independent technology engineering consultancy based in Budapest, Hungary, serving organizations across international markets.",
       "Our expertise spans cloud infrastructure, software architecture, enterprise databases, DevOps, and privately deployed artificial intelligence systems.",
-      "Built on more than 25 years of hands-on engineering experience, Holoptic combines deep technical knowledge with the practical judgment developed through designing, delivering, and operating business-critical systems.",
+      "Built on more than 26 years of hands-on engineering experience, Holoptic combines deep technical knowledge with the practical judgment developed through designing, delivering, and operating business-critical systems.",
       "We believe successful engineering is measured not merely by what can be built, but by what continues to work reliably years after delivery.",
     ],
     founderKicker: "FOUNDER",
     founderName: "Edmond Dusa",
     facts: [
-      { value: "25+", label: "Years of hands-on engineering experience" },
+      { value: "26+", label: "Years of hands-on engineering experience" },
       {
         value: "3",
         label: "Enterprise sectors: software, automotive, finance",

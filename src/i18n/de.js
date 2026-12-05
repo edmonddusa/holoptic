@@ -15,7 +15,7 @@ export default {
       about: {
         title: "Über Holoptic | Unabhängiges Tech-Engineering in Budapest",
         description:
-          "Holoptic ist ein unabhängiges Technologie-Engineering-Unternehmen in Budapest mit über 25 Jahren Praxis in Software, Automobilbranche und Finanzwesen.",
+          "Holoptic ist ein unabhängiges Technologie-Engineering-Unternehmen in Budapest mit über 26 Jahren Praxis in Software, Automobilbranche und Finanzwesen.",
       },
       contact: {
         title: "Kontakt – Sprechen wir über Ihr Projekt | Holoptic",
@@ -49,7 +49,7 @@ export default {
     ctaExpertise: "Unsere Kompetenzen",
     ctaContact: "Projekt besprechen",
     foot: [
-      "ÜBER 25 JAHRE ENGINEERING-ERFAHRUNG",
+      "ÜBER 26 JAHRE ENGINEERING-ERFAHRUNG",
       "IN EUROPA ANSÄSSIG · INTERNATIONAL TÄTIG",
     ],
     whatKicker: "WAS WIR TUN",
@@ -190,13 +190,13 @@ export default {
     whoText: [
       "Holoptic ist ein unabhängiges Beratungsunternehmen für Technologie-Engineering mit Sitz in Budapest, Ungarn, das Organisationen auf internationalen Märkten betreut.",
       "Unsere Expertise umfasst Cloud-Infrastruktur, Softwarearchitektur, Unternehmensdatenbanken, DevOps und privat betriebene KI-Systeme.",
-      "Gestützt auf mehr als 25 Jahre praktische Engineering-Erfahrung verbindet Holoptic tiefes technisches Wissen mit dem Urteilsvermögen, das beim Entwerfen, Umsetzen und Betreiben geschäftskritischer Systeme entsteht.",
+      "Gestützt auf mehr als 26 Jahre praktische Engineering-Erfahrung verbindet Holoptic tiefes technisches Wissen mit dem Urteilsvermögen, das beim Entwerfen, Umsetzen und Betreiben geschäftskritischer Systeme entsteht.",
       "Wir sind überzeugt: Erfolgreiches Engineering misst sich nicht nur daran, was gebaut werden kann, sondern daran, was Jahre nach der Übergabe noch zuverlässig funktioniert.",
     ],
     founderKicker: "GRÜNDER",
     founderName: "Edmond Dusa",
     facts: [
-      { value: "25+", label: "Jahre praktische Engineering-Erfahrung" },
+      { value: "26+", label: "Jahre praktische Engineering-Erfahrung" },
       { value: "3", label: "Branchen: Software, Automobil, Finanzen" },
       { value: "Budapest", label: "Sitz in Ungarn, Kunden international" },
     ],

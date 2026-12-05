@@ -15,7 +15,7 @@ export default {
         title:
           "Chi è Holoptic | Ingegneria tecnologica indipendente a Budapest",
         description:
-          "Holoptic è una società indipendente di ingegneria tecnologica con sede a Budapest, con oltre 25 anni di esperienza pratica in software, automotive e finanza.",
+          "Holoptic è una società indipendente di ingegneria tecnologica con sede a Budapest, con oltre 26 anni di esperienza pratica in software, automotive e finanza.",
       },
       contact: {
         title: "Contatti – Parliamo del tuo progetto | Holoptic",
@@ -49,7 +49,7 @@ export default {
     ctaExpertise: "Scopri le nostre competenze",
     ctaContact: "Parliamo di un progetto",
     foot: [
-      "OLTRE 25 ANNI DI ESPERIENZA INGEGNERISTICA",
+      "OLTRE 26 ANNI DI ESPERIENZA INGEGNERISTICA",
       "CON SEDE IN EUROPA · OPERATIVI IN TUTTO IL MONDO",
     ],
     whatKicker: "COSA FACCIAMO",
@@ -190,13 +190,13 @@ export default {
     whoText: [
       "Holoptic è una società indipendente di consulenza in ingegneria tecnologica con sede a Budapest, in Ungheria, al servizio di organizzazioni sui mercati internazionali.",
       "Le nostre competenze spaziano dall’infrastruttura cloud all’architettura software, dai database aziendali al DevOps, fino ai sistemi di intelligenza artificiale installati in privato.",
-      "Forte di oltre 25 anni di esperienza pratica di ingegneria, Holoptic unisce una profonda conoscenza tecnica al giudizio pratico maturato progettando, realizzando e gestendo sistemi critici per il business.",
+      "Forte di oltre 26 anni di esperienza pratica di ingegneria, Holoptic unisce una profonda conoscenza tecnica al giudizio pratico maturato progettando, realizzando e gestendo sistemi critici per il business.",
       "Crediamo che un’ingegneria di successo non si misuri solo da ciò che si può costruire, ma da ciò che continua a funzionare in modo affidabile anni dopo la consegna.",
     ],
     founderKicker: "FONDATORE",
     founderName: "Edmond Dusa",
     facts: [
-      { value: "25+", label: "anni di esperienza pratica di ingegneria" },
+      { value: "26+", label: "anni di esperienza pratica di ingegneria" },
       { value: "3", label: "settori: software, automotive, finanza" },
       { value: "Budapest", label: "sede in Ungheria, clienti internazionali" },
     ],
