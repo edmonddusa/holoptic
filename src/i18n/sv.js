@@ -14,7 +14,7 @@ export default {
       about: {
         title: "Om Holoptic | Oberoende teknikkonsult i Budapest",
         description:
-          "Holoptic är en oberoende teknikkonsult i Budapest med över 25 års praktisk erfarenhet från mjukvaru-, fordons- och finansbranschen.",
+          "Holoptic är en oberoende teknikkonsult i Budapest med över 26 års praktisk erfarenhet från mjukvaru-, fordons- och finansbranschen.",
       },
       contact: {
         title: "Kontakt – Berätta om ditt projekt | Holoptic",
@@ -48,7 +48,7 @@ export default {
     ctaExpertise: "Utforska vår expertis",
     ctaContact: "Diskutera ett projekt",
     foot: [
-      "MER ÄN 25 ÅRS INGENJÖRSERFARENHET",
+      "MER ÄN 26 ÅRS INGENJÖRSERFARENHET",
       "BASERADE I EUROPA · VERKSAMMA INTERNATIONELLT",
     ],
     whatKicker: "VAD VI GÖR",
@@ -192,13 +192,13 @@ export default {
     whoText: [
       "Holoptic är en oberoende teknikkonsult med säte i Budapest, Ungern, som arbetar med organisationer på internationella marknader.",
       "Vår expertis omfattar molninfrastruktur, mjukvaruarkitektur, företagsdatabaser, DevOps och privat driftsatta system för artificiell intelligens.",
-      "Med mer än 25 års praktisk ingenjörserfarenhet kombinerar Holoptic djup teknisk kunskap med det praktiska omdöme som byggts upp genom att designa, leverera och driva affärskritiska system.",
+      "Med mer än 26 års praktisk ingenjörserfarenhet kombinerar Holoptic djup teknisk kunskap med det praktiska omdöme som byggts upp genom att designa, leverera och driva affärskritiska system.",
       "Vi anser att framgångsrikt ingenjörsarbete inte bara mäts i vad som kan byggas, utan i vad som fortsätter att fungera pålitligt år efter leverans.",
     ],
     founderKicker: "GRUNDARE",
     founderName: "Edmond Dusa",
     facts: [
-      { value: "25+", label: "års praktisk ingenjörserfarenhet" },
+      { value: "26+", label: "års praktisk ingenjörserfarenhet" },
       { value: "3", label: "branscher: mjukvara, fordon, finans" },
       { value: "Budapest", label: "baserade i Ungern, internationella kunder" },
     ],

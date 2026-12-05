@@ -14,7 +14,7 @@ export default {
       about: {
         title: "À propos de Holoptic | Ingénierie indépendante à Budapest",
         description:
-          "Cabinet indépendant d’ingénierie technologique basé à Budapest : plus de 25 ans d’expérience pratique dans le logiciel, l’automobile et la finance.",
+          "Cabinet indépendant d’ingénierie technologique basé à Budapest : plus de 26 ans d’expérience pratique dans le logiciel, l’automobile et la finance.",
       },
       contact: {
         title: "Contact – Parlons de votre projet | Holoptic",
@@ -48,7 +48,7 @@ export default {
     ctaExpertise: "Découvrir notre expertise",
     ctaContact: "Parler d’un projet",
     foot: [
-      "PLUS DE 25 ANS D’EXPÉRIENCE EN INGÉNIERIE",
+      "PLUS DE 26 ANS D’EXPÉRIENCE EN INGÉNIERIE",
       "BASÉS EN EUROPE · ACTIFS À L’INTERNATIONAL",
     ],
     whatKicker: "CE QUE NOUS FAISONS",
@@ -189,13 +189,13 @@ export default {
     whoText: [
       "Holoptic est un cabinet indépendant de conseil en ingénierie technologique basé à Budapest, en Hongrie, au service d’organisations sur les marchés internationaux.",
       "Notre expertise couvre l’infrastructure cloud, l’architecture logicielle, les bases de données d’entreprise, le DevOps et les systèmes d’intelligence artificielle déployés en privé.",
-      "Fort de plus de 25 ans d’expérience pratique en ingénierie, Holoptic associe une connaissance technique approfondie au jugement pratique acquis en concevant, livrant et exploitant des systèmes critiques pour l’activité.",
+      "Fort de plus de 26 ans d’expérience pratique en ingénierie, Holoptic associe une connaissance technique approfondie au jugement pratique acquis en concevant, livrant et exploitant des systèmes critiques pour l’activité.",
       "Nous pensons qu’une ingénierie réussie ne se mesure pas seulement à ce que l’on peut construire, mais à ce qui fonctionne encore de manière fiable des années après la livraison.",
     ],
     founderKicker: "FONDATEUR",
     founderName: "Edmond Dusa",
     facts: [
-      { value: "25+", label: "années d’expérience pratique en ingénierie" },
+      { value: "26+", label: "années d’expérience pratique en ingénierie" },
       { value: "3", label: "secteurs : logiciel, automobile, finance" },
       { value: "Budapest", label: "basés en Hongrie, clients internationaux" },
     ],

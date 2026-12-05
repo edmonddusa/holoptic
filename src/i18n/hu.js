@@ -15,7 +15,7 @@ export default {
       about: {
         title: "A Holopticról | Független technológiai mérnöki cég, Budapest",
         description:
-          "A Holoptic független budapesti technológiai mérnöki tanácsadó cég, több mint 25 év gyakorlati tapasztalattal a szoftver-, autóipari és pénzügyi szektorban.",
+          "A Holoptic független budapesti technológiai mérnöki tanácsadó cég, több mint 26 év gyakorlati tapasztalattal a szoftver-, autóipari és pénzügyi szektorban.",
       },
       contact: {
         title: "Kapcsolat – Beszéljünk a projektjéről | Holoptic",
@@ -49,7 +49,7 @@ export default {
     ctaExpertise: "Szakterületeink",
     ctaContact: "Beszéljünk a projektről",
     foot: [
-      "TÖBB MINT 25 ÉV MÉRNÖKI TAPASZTALAT",
+      "TÖBB MINT 26 ÉV MÉRNÖKI TAPASZTALAT",
       "EURÓPAI BÁZIS · NEMZETKÖZI MUNKA",
     ],
     whatKicker: "AMIT CSINÁLUNK",
@@ -190,13 +190,13 @@ export default {
     whoText: [
       "A Holoptic független technológiai mérnöki tanácsadó cég Budapesten, amely nemzetközi piacokon működő szervezeteket szolgál ki.",
       "Szakterületeink a felhőinfrastruktúra, a szoftverarchitektúra, a vállalati adatbázisok, a DevOps és a privát telepítésű mesterségesintelligencia-rendszerek.",
-      "Több mint 25 év gyakorlati mérnöki tapasztalatra építve a Holoptic mély technikai tudást ötvöz azzal a gyakorlati ítélőképességgel, amely üzletkritikus rendszerek tervezése, átadása és üzemeltetése során alakult ki.",
+      "Több mint 26 év gyakorlati mérnöki tapasztalatra építve a Holoptic mély technikai tudást ötvöz azzal a gyakorlati ítélőképességgel, amely üzletkritikus rendszerek tervezése, átadása és üzemeltetése során alakult ki.",
       "Hisszük, hogy a sikeres mérnöki munkát nem csupán az méri, mit lehet megépíteni, hanem az, ami évekkel az átadás után is megbízhatóan működik.",
     ],
     founderKicker: "ALAPÍTÓ",
     founderName: "Dusa Edmond",
     facts: [
-      { value: "25+", label: "év gyakorlati mérnöki tapasztalat" },
+      { value: "26+", label: "év gyakorlati mérnöki tapasztalat" },
       { value: "3", label: "vállalati szektor: szoftver, autóipar, pénzügy" },
       { value: "Budapest", label: "magyarországi bázis, nemzetközi ügyfelek" },
     ],

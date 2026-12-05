@@ -15,7 +15,7 @@ export default {
         title:
           "Sobre Holoptic | Ingeniería tecnológica independiente en Budapest",
         description:
-          "Consultora independiente de ingeniería tecnológica con sede en Budapest y más de 25 años de experiencia práctica en software, automoción y finanzas.",
+          "Consultora independiente de ingeniería tecnológica con sede en Budapest y más de 26 años de experiencia práctica en software, automoción y finanzas.",
       },
       contact: {
         title: "Contacto – Hablemos de tu proyecto | Holoptic",
@@ -49,7 +49,7 @@ export default {
     ctaExpertise: "Descubre nuestras especialidades",
     ctaContact: "Hablemos de un proyecto",
     foot: [
-      "MÁS DE 25 AÑOS DE EXPERIENCIA EN INGENIERÍA",
+      "MÁS DE 26 AÑOS DE EXPERIENCIA EN INGENIERÍA",
       "CON SEDE EN EUROPA · TRABAJAMOS A NIVEL INTERNACIONAL",
     ],
     whatKicker: "QUÉ HACEMOS",
@@ -190,13 +190,13 @@ export default {
     whoText: [
       "Holoptic es una consultora independiente de ingeniería tecnológica con sede en Budapest, Hungría, que da servicio a organizaciones en mercados internacionales.",
       "Nuestra experiencia abarca infraestructura cloud, arquitectura de software, bases de datos empresariales, DevOps y sistemas de inteligencia artificial desplegados de forma privada.",
-      "Con más de 25 años de experiencia práctica en ingeniería, Holoptic combina un profundo conocimiento técnico con el criterio práctico desarrollado diseñando, entregando y operando sistemas críticos para el negocio.",
+      "Con más de 26 años de experiencia práctica en ingeniería, Holoptic combina un profundo conocimiento técnico con el criterio práctico desarrollado diseñando, entregando y operando sistemas críticos para el negocio.",
       "Creemos que el éxito en ingeniería no se mide solo por lo que se puede construir, sino por lo que sigue funcionando de forma fiable años después de la entrega.",
     ],
     founderKicker: "FUNDADOR",
     founderName: "Edmond Dusa",
     facts: [
-      { value: "25+", label: "años de experiencia práctica en ingeniería" },
+      { value: "26+", label: "años de experiencia práctica en ingeniería" },
       { value: "3", label: "sectores: software, automoción, finanzas" },
       {
         value: "Budapest",
