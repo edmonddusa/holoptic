@@ -246,6 +246,7 @@ export default {
     introText:
       "Olyan csapatokkal dolgozunk, amelyek tapasztalt technikai iránymutatást és gyakorlati megvalósítást keresnek. Ossza meg velünk céljait, korlátait és ütemtervét.",
     note: "Budapest, Magyarország · Nemzetközi és távoli megbízások",
+    linkedin: "Elérhető a LinkedInen is",
     panelTitle: "Projektmegkeresés",
     form: {
       name: "Név *",

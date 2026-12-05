@@ -248,6 +248,7 @@ export default {
     introText:
       "Vi arbetar med team som söker erfaren teknisk vägledning och praktiskt genomförande. Berätta om dina mål, begränsningar och tidsplan.",
     note: "Budapest, Ungern · Internationella uppdrag och distansuppdrag",
+    linkedin: "Även på LinkedIn",
     panelTitle: "Projektförfrågan",
     form: {
       name: "Namn *",

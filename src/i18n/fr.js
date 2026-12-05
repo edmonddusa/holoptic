@@ -245,6 +245,7 @@ export default {
     introText:
       "Nous travaillons avec des équipes à la recherche d’un accompagnement technique expérimenté et d’une mise en œuvre concrète. Partagez vos objectifs, vos contraintes et votre calendrier.",
     note: "Budapest, Hongrie · Missions internationales et à distance",
+    linkedin: "Également sur LinkedIn",
     panelTitle: "Demande de projet",
     form: {
       name: "Nom *",
