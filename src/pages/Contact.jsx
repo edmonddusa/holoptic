@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { Lines, useI18n, withEmail } from "../i18n/I18n";
+import { FOUNDER_PROFILES } from "../i18n/structuredData";
 
 // Formspree form that emails enquiries to eddie@holoptic.org
 // (shared with ai.holoptic.org; the subject line tells them apart).
 const FORM_ENDPOINT = "https://formspree.io/f/maqdeebp";
 const EMAIL = "eddie@holoptic.org";
+const LINKEDIN = FOUNDER_PROFILES.find((p) => p.name === "LinkedIn").url;
 
 // Sending lasts at least this long, so the animation never just flickers.
 const MIN_SENDING_MS = 1100;
@@ -207,6 +209,12 @@ export default function Contact() {
             <h2>{t.introTitle}</h2>
             <p>{t.introText}</p>
             <p className="contact-note">{t.note}</p>
+            <p className="contact-linkedin">
+              <a href={LINKEDIN} target="_blank" rel="me noopener noreferrer">
+                {t.linkedin}
+                <span aria-hidden="true"> ↗</span>
+              </a>
+            </p>
           </div>
           <div className="contact-panel">
             <h3>{t.panelTitle}</h3>
