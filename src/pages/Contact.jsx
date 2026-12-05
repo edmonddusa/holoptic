@@ -189,7 +189,6 @@ export default function Contact() {
   const { d } = useI18n();
   const t = d.contact;
   const introRef = useReveal();
-  const panelRef = useReveal();
   return (
     <>
       <section className="page-hero contact-hero">
@@ -201,7 +200,7 @@ export default function Contact() {
           <p>{t.lead}</p>
         </div>
       </section>
-      <section className="section section-light">
+      <section className="section section-light contact-section">
         <div className="container contact-grid">
           <div className="reveal" ref={introRef}>
             <p className="kicker">{t.introKicker}</p>
@@ -209,7 +208,7 @@ export default function Contact() {
             <p>{t.introText}</p>
             <p className="contact-note">{t.note}</p>
           </div>
-          <div className="contact-panel reveal reveal-late" ref={panelRef}>
+          <div className="contact-panel">
             <h3>{t.panelTitle}</h3>
             <EnquiryForm />
           </div>

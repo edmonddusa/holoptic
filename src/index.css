@@ -1569,3 +1569,55 @@ ul.service-tech .tech-icon {
       url("/images/esztergom-basilica-1600.webp");
   }
 }
+
+/* Contact page: the form unfolds like a sheet of paper. Hinged at its top
+   edge it swings down flat, overshoots a touch and settles; the shade on the
+   sheet lifts as it opens out, then the fields rise in one by one. Same as
+   ai.holoptic.org. */
+.contact-section .contact-grid { perspective: 1600px; }
+.contact-section .contact-panel {
+  position: relative;
+  transform-origin: 50% 0;
+  box-shadow: 0 24px 60px rgba(125, 92, 46, 0.14);
+  animation: unfold 1.1s cubic-bezier(0.25, 0.8, 0.25, 1) 0.3s backwards;
+}
+.contact-section .contact-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(9, 26, 43, 0.06), rgba(9, 26, 43, 0.32));
+  opacity: 0;
+  animation: unfold-shade 1.1s ease-out 0.3s backwards;
+}
+@keyframes unfold {
+  0% { opacity: 0; transform: rotateX(-82deg); }
+  25% { opacity: 1; }
+  72% { transform: rotateX(5deg); }
+  100% { transform: none; }
+}
+@keyframes unfold-shade { from { opacity: 1; } }
+.contact-panel > h3,
+.enquiry-fields > *,
+.enquiry-form .enquiry-actions,
+.enquiry-form .enquiry-privacy {
+  animation: contact-rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+.contact-panel > h3 { animation-delay: 0.9s; }
+.enquiry-fields > :nth-child(1) { animation-delay: 0.97s; }
+.enquiry-fields > :nth-child(2) { animation-delay: 1.04s; }
+.enquiry-fields > :nth-child(3) { animation-delay: 1.11s; }
+.enquiry-fields > :nth-child(4) { animation-delay: 1.18s; }
+.enquiry-form .enquiry-actions { animation-delay: 1.25s; }
+.enquiry-form .enquiry-privacy { animation-delay: 1.32s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-section .contact-panel,
+  .contact-section .contact-panel::after,
+  .contact-panel > h3,
+  .enquiry-fields > *,
+  .enquiry-form .enquiry-actions,
+  .enquiry-form .enquiry-privacy {
+    animation: none;
+  }
+}
