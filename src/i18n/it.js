@@ -246,6 +246,7 @@ export default {
     introText:
       "Lavoriamo con team che cercano una guida tecnica esperta e una realizzazione concreta. Condividi obiettivi, vincoli e tempistiche.",
     note: "Budapest, Ungheria · Incarichi internazionali e da remoto",
+    linkedin: "Anche su LinkedIn",
     panelTitle: "Richiesta di progetto",
     form: {
       name: "Nome *",
