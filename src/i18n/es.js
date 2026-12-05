@@ -193,6 +193,8 @@ export default {
       "Con más de 25 años de experiencia práctica en ingeniería, Holoptic combina un profundo conocimiento técnico con el criterio práctico desarrollado diseñando, entregando y operando sistemas críticos para el negocio.",
       "Creemos que el éxito en ingeniería no se mide solo por lo que se puede construir, sino por lo que sigue funcionando de forma fiable años después de la entrega.",
     ],
+    founderKicker: "FUNDADOR",
+    founderName: "Edmond Dusa",
     facts: [
       { value: "25+", label: "años de experiencia práctica en ingeniería" },
       { value: "3", label: "sectores: software, automoción, finanzas" },

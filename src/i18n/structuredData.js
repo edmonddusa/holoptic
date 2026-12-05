@@ -16,16 +16,20 @@ const WEBSITE = `${SITE}/#website`;
 // Crunchbase and so on). Personal profiles go on FOUNDER instead.
 const SAME_AS = [];
 
+// The founder's own profiles: listed in the structured data below and linked
+// from the About page.
+export const FOUNDER_PROFILES = [
+  { name: "LinkedIn", url: "https://www.linkedin.com/in/edmonddusa/" },
+  { name: "GitHub", url: "https://github.com/edmonddusa" },
+];
+
 const FOUNDER = {
   "@type": "Person",
   "@id": `${SITE}/#founder`,
   name: "Edmond Dusa",
   jobTitle: "Founder",
   worksFor: { "@id": `${SITE}/#organization` },
-  sameAs: [
-    "https://www.linkedin.com/in/edmonddusa/",
-    "https://github.com/edmonddusa",
-  ],
+  sameAs: FOUNDER_PROFILES.map((profile) => profile.url),
 };
 
 const PAGE_TYPES = {

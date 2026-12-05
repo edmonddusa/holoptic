@@ -203,6 +203,8 @@ export default {
       "Built on more than 25 years of hands-on engineering experience, Holoptic combines deep technical knowledge with the practical judgment developed through designing, delivering, and operating business-critical systems.",
       "We believe successful engineering is measured not merely by what can be built, but by what continues to work reliably years after delivery.",
     ],
+    founderKicker: "FOUNDER",
+    founderName: "Edmond Dusa",
     facts: [
       { value: "25+", label: "Years of hands-on engineering experience" },
       {

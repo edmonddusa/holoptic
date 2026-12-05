@@ -193,6 +193,8 @@ export default {
       "Több mint 25 év gyakorlati mérnöki tapasztalatra építve a Holoptic mély technikai tudást ötvöz azzal a gyakorlati ítélőképességgel, amely üzletkritikus rendszerek tervezése, átadása és üzemeltetése során alakult ki.",
       "Hisszük, hogy a sikeres mérnöki munkát nem csupán az méri, mit lehet megépíteni, hanem az, ami évekkel az átadás után is megbízhatóan működik.",
     ],
+    founderKicker: "ALAPÍTÓ",
+    founderName: "Dusa Edmond",
     facts: [
       { value: "25+", label: "év gyakorlati mérnöki tapasztalat" },
       { value: "3", label: "vállalati szektor: szoftver, autóipar, pénzügy" },

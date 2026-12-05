@@ -195,6 +195,8 @@ export default {
       "Med mer än 25 års praktisk ingenjörserfarenhet kombinerar Holoptic djup teknisk kunskap med det praktiska omdöme som byggts upp genom att designa, leverera och driva affärskritiska system.",
       "Vi anser att framgångsrikt ingenjörsarbete inte bara mäts i vad som kan byggas, utan i vad som fortsätter att fungera pålitligt år efter leverans.",
     ],
+    founderKicker: "GRUNDARE",
+    founderName: "Edmond Dusa",
     facts: [
       { value: "25+", label: "års praktisk ingenjörserfarenhet" },
       { value: "3", label: "branscher: mjukvara, fordon, finans" },

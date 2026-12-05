@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import WaveField from "../components/WaveField";
 import { Lines, useI18n } from "../i18n/I18n";
+import { FOUNDER_PROFILES } from "../i18n/structuredData";
 
 const COMPANIES = ["SAP", "Jaguar Land Rover", "Nasdaq"];
 
@@ -32,6 +33,24 @@ export default function About() {
             {t.whoText.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
+            <div className="about-founder">
+              <p className="kicker">{t.founderKicker}</p>
+              <p className="about-founder-name">{t.founderName}</p>
+              <ul className="about-profiles">
+                {FOUNDER_PROFILES.map((profile) => (
+                  <li key={profile.name}>
+                    <a
+                      href={profile.url}
+                      target="_blank"
+                      rel="me noopener noreferrer"
+                    >
+                      {profile.name}
+                      <span aria-hidden="true"> ↗</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
         <div className="container about-facts">

@@ -193,6 +193,8 @@ export default {
       "Gestützt auf mehr als 25 Jahre praktische Engineering-Erfahrung verbindet Holoptic tiefes technisches Wissen mit dem Urteilsvermögen, das beim Entwerfen, Umsetzen und Betreiben geschäftskritischer Systeme entsteht.",
       "Wir sind überzeugt: Erfolgreiches Engineering misst sich nicht nur daran, was gebaut werden kann, sondern daran, was Jahre nach der Übergabe noch zuverlässig funktioniert.",
     ],
+    founderKicker: "GRÜNDER",
+    founderName: "Edmond Dusa",
     facts: [
       { value: "25+", label: "Jahre praktische Engineering-Erfahrung" },
       { value: "3", label: "Branchen: Software, Automobil, Finanzen" },
