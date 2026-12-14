@@ -250,6 +250,7 @@ export default {
       "Trabajamos con equipos que buscan orientación técnica experimentada y ejecución práctica. Comparte tus objetivos, limitaciones y plazos.",
     note: "Budapest, Hungría · Proyectos internacionales y en remoto",
     linkedin: "También en LinkedIn",
+    phoneTalk: "Hablemos",
     panelTitle: "Solicitud de proyecto",
     form: {
       name: "Nombre *",

@@ -1672,3 +1672,17 @@ ul.service-tech .tech-icon {
     animation: none;
   }
 }
+
+/* Contact page — phone number drawn as gold dots */
+
+.contact-phone {
+  margin-top: 34px;
+}
+
+
+.contact-phone-dots {
+  display: block;
+  width: 100%;
+  touch-action: pan-y;
+  user-select: none;
+}

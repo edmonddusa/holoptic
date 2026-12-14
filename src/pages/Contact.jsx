@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Lines, useI18n, withEmail } from "../i18n/I18n";
 import { FOUNDER_PROFILES } from "../i18n/structuredData";
+import PhoneDots from "../components/PhoneDots";
 
 // Formspree form that emails enquiries to eddie@holoptic.org
 // (shared with ai.holoptic.org; the subject line tells them apart).
@@ -215,6 +216,12 @@ export default function Contact() {
                 <span aria-hidden="true"> ↗</span>
               </a>
             </p>
+            <div className="contact-phone">
+              <PhoneDots
+                words={[t.phoneTalk]}
+                className="contact-phone-dots"
+              />
+            </div>
           </div>
           <div className="contact-panel">
             <h3>{t.panelTitle}</h3>

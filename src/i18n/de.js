@@ -247,6 +247,7 @@ export default {
       "Wir arbeiten mit Teams, die erfahrene technische Beratung und praktische Umsetzung suchen. Teilen Sie uns Ihre Ziele, Rahmenbedingungen und Ihren Zeitplan mit.",
     note: "Budapest, Ungarn · Internationale und Remote-Projekte",
     linkedin: "Auch auf LinkedIn",
+    phoneTalk: "Sprechen wir",
     panelTitle: "Projektanfrage",
     form: {
       name: "Name *",
