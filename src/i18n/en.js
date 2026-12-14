@@ -263,6 +263,7 @@ export default {
       "We work with teams looking for experienced technical guidance and hands-on delivery. Share your objectives, constraints, and timeline.",
     note: "Budapest, Hungary · International and remote engagements",
     linkedin: "Also on LinkedIn",
+    phoneTalk: "Let's talk",
     panelTitle: "Project enquiry",
     form: {
       name: "Name *",
