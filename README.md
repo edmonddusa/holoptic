@@ -71,6 +71,7 @@ npx prettier --write src index.html
 │   │   ├── Footer.jsx
 │   │   ├── Emblem.jsx       # Animated inline logo (draw-on, bezel, pulses, shine, scroll)
 │   │   ├── EmblemParticles.jsx  # Logo as gold particles (Home, Private AI box)
+│   │   ├── PhoneDots.jsx    # Phone number drawn as animated dots (Contact)
 │   │   ├── WaveField.jsx    # Interactive WebGL dot wave (Home, About)
 │   │   ├── HeroWater.jsx    # WebGL flowing river over the hero photo (Home, Expertise)
 │   │   ├── TechIcon.jsx     # Logos on the Expertise technology tags (src/assets/tech)
@@ -80,7 +81,10 @@ npx prettier --write src index.html
 │       ├── Expertise.jsx
 │       ├── About.jsx
 │       └── Contact.jsx
-├── scripts/prerender.mjs    # Writes each page × language as static HTML after the build
+├── scripts/
+│   ├── prerender.mjs        # Writes each page × language as static HTML after the build
+│   └── indexnow.mjs         # Lists the pages that changed, for IndexNow
+├── docs/SEO.md              # Search engines and link previews: setup and maintenance
 └── .github/workflows/deploy.yml  # Builds and deploys on every push to main
 ```
 
@@ -104,6 +108,8 @@ To add a page:
 4. Add a `[path, key]` entry to the `links` array in `src/components/Header.jsx`, and a `<Link to={lp(path)}>` in `Footer.jsx` if it belongs there too. Always build internal links with `lp()` from `useI18n()` so they stay in the current language.
 
 The Contact page form posts to [Formspree](https://formspree.io/) (the same form as ai.holoptic.org). Each enquiry includes `source=holoptic.org` and the visitor's `language`; the topic is always sent in English.
+
+Under the LinkedIn link, `PhoneDots.jsx` draws the phone number as a cloud of ink dots on a canvas, so it can't be selected, copied or read from the page text by scrapers. The number is stored XOR-encoded in `ENCODED` at the top of that file, so the plain digits never appear in the built JavaScript or the pre-rendered pages; to change it, encode the new number the same way. The dots alternate between `contact.phoneTalk` ("Let's talk", ~2 s, `WORD_MS`) and the number (15 s, `NUMBER_MS`), with a gold band sweeping across, and pointing at the canvas jumps to the number. With reduced motion turned on, the number is shown still. The same component is used on ai.holoptic.org; keep the two copies in step.
 
 ## Languages
 
@@ -212,14 +218,12 @@ Every push to `main` deploys automatically through `.github/workflows/deploy.yml
 1. **build**: runs `npm ci` and `npm run build` on Node 24, then uploads `dist/` as the Pages artifact.
 2. **deploy**: publishes the artifact with `actions/deploy-pages`.
 
-Merging or pushing to `main` puts changes live, so run `npm run build && npm run preview` first.
+`main` is protected by the **Protect main** ruleset (Settings → Rules → Rulesets): changes reach it only through a pull request, and force pushes and deleting `main` are blocked. Merging a pull request puts it live, so run `npm run build && npm run preview` first.
 
 Repository settings this relies on:
 
 - **Settings → Pages → Source** must be set to **GitHub Actions**.
 - The custom domain comes from `public/CNAME` (`holoptic.org`). DNS for the domain must point to GitHub Pages.
-
-`FORCE_JAVASCRIPT_ACTIONS_TO_NODE24` is set at the top of the workflow to silence the Node 20 deprecation warnings from the official actions.
 
 ## Related sites
 
